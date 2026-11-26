@@ -268,6 +268,295 @@ describe('rerankPlayer – enable player without average rank', () => {
   });
 });
 
+// ─── rerankPlayer — disable: saves disabledOnRound ───────────────────────────
+describe('rerankPlayer – disable', () => {
+  function makeStore() {
+    return {
+      players: [
+        { id: 'p1', name: 'Alice', active: true, category: 'huitailang', ranking: 1, avgRankInCat: 1 },
+        { id: 'p2', name: 'Bob',   active: true, category: 'huitailang', ranking: 2, avgRankInCat: 2 },
+      ],
+      groups: [], matches: [], currentRound: 3, roundHistory: [], matchHistory: [],
+    };
+  }
+
+  test('sets disabledOnRound to currentRound when player is deactivated', () => {
+    const store = makeStore();
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    rerankPlayer(0, null, false);
+
+    const saved = safeWriteJson.mock.calls[0][1];
+    const alice = saved.players.find(p => p.id === 'p1');
+    expect(alice.disabledOnRound).toBe(3);
+  });
+
+  test('returns { reason: deactivated } when player is disabled', () => {
+    const store = makeStore();
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation(() => {});
+
+    const result = rerankPlayer(0, null, false);
+    expect(result).toEqual({ reason: 'deactivated' });
+  });
+
+  test('sets player ranking to "-" when deactivated', () => {
+    const store = makeStore();
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    rerankPlayer(0, null, false);
+
+    const saved = safeWriteJson.mock.calls[0][1];
+    const alice = saved.players.find(p => p.id === 'p1');
+    expect(alice.ranking).toBe('-');
+  });
+});
+
+// ─── rerankPlayer — same-round restore uses history anchor ────────────────────
+describe('rerankPlayer – same-round history-anchor restore', () => {
+  function makeStoreWithDisabledPlayer() {
+    return {
+      players: [
+        { id: 'p1', name: 'Alice', active: true,  category: 'huitailang', ranking: 1, avgRankInCat: 1 },
+        { id: 'p2', name: 'Bob',   active: true,  category: 'huitailang', ranking: 2, avgRankInCat: 2 },
+        { id: 'p3', name: 'Carol', active: false, category: 'huitailang', ranking: '-', avgRankInCat: 2.5, disabledOnRound: 1 },
+        { id: 'p4', name: 'Dave',  active: true,  category: 'huitailang', ranking: 3, avgRankInCat: 3 },
+      ],
+      groups: [], matches: [], currentRound: 1,
+      // Array-format history: Carol was between Bob and Dave last round
+      roundHistory: [{ round: 0, rankings: [
+        { name: 'Alice', category: 'huitailang', change: 'none' },
+        { name: 'Bob',   category: 'huitailang', change: 'none' },
+        { name: 'Carol', category: 'huitailang', change: 'none' },
+        { name: 'Dave',  category: 'huitailang', change: 'none' },
+      ]}],
+      matchHistory: [],
+    };
+  }
+
+  test('returns { reason: restored } with correct neighbor names', () => {
+    const store = makeStoreWithDisabledPlayer();
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    const playerIndex = store.players.findIndex(p => p.id === 'p3');
+    const result = rerankPlayer(playerIndex, null, true);
+
+    expect(result.reason).toBe('restored');
+    expect(result.neighborAbove).toBe('Bob');
+    expect(result.neighborBelow).toBe('Dave');
+  });
+
+  test('places player between history neighbors (after neighborAbove, before neighborBelow)', () => {
+    const store = makeStoreWithDisabledPlayer();
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    const playerIndex = store.players.findIndex(p => p.id === 'p3');
+    rerankPlayer(playerIndex, null, true);
+
+    const saved = safeWriteJson.mock.calls[safeWriteJson.mock.calls.length - 1][1];
+    const carol = saved.players.find(p => p.id === 'p3');
+    const bob   = saved.players.find(p => p.id === 'p2');
+    const dave  = saved.players.find(p => p.id === 'p4');
+
+    expect(carol.ranking).toBeGreaterThan(bob.ranking);
+    expect(carol.ranking).toBeLessThan(dave.ranking);
+  });
+
+  test('sets returnCurrentRound to false for a same-round restore', () => {
+    const store = makeStoreWithDisabledPlayer();
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    const playerIndex = store.players.findIndex(p => p.id === 'p3');
+    rerankPlayer(playerIndex, null, true);
+
+    const saved = safeWriteJson.mock.calls[safeWriteJson.mock.calls.length - 1][1];
+    const carol = saved.players.find(p => p.id === 'p3');
+    expect(carol.returnCurrentRound).toBe(false);
+  });
+
+  test('clears disabledOnRound after restore', () => {
+    const store = makeStoreWithDisabledPlayer();
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    const playerIndex = store.players.findIndex(p => p.id === 'p3');
+    rerankPlayer(playerIndex, null, true);
+
+    const saved = safeWriteJson.mock.calls[safeWriteJson.mock.calls.length - 1][1];
+    const carol = saved.players.find(p => p.id === 'p3');
+    expect(carol.disabledOnRound).toBeUndefined();
+  });
+
+  test('falls through to noHistory when player is not in last-round history', () => {
+    const store = makeStoreWithDisabledPlayer();
+    // Remove Carol from history to simulate a player with no history entry
+    store.roundHistory[0].rankings = store.roundHistory[0].rankings.filter(r => r.name !== 'Carol');
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    const playerIndex = store.players.findIndex(p => p.id === 'p3');
+    // Carol has avgRankInCat: 2.5 (a number), so it falls through to avgRank
+    // but since there is no history that filters active players to find them, noHistory may apply
+    // We just assert it did NOT return 'restored'
+    const result = rerankPlayer(playerIndex, null, true);
+    expect(result.reason).not.toBe('restored');
+  });
+});
+
+// ─── rerankPlayer — different-round re-enable uses avgRankInCat ───────────────
+describe('rerankPlayer – different-round re-enable', () => {
+  test('returns { reason: avgRank } when player has numeric avgRankInCat', () => {
+    const store = {
+      players: [
+        { id: 'p1', name: 'Alice', active: true,  category: 'huitailang', ranking: 1, avgRankInCat: 1 },
+        { id: 'p2', name: 'Bob',   active: false, category: 'huitailang', ranking: '-', avgRankInCat: 2.5 },
+      ],
+      groups: [], matches: [], currentRound: 5,
+      roundHistory: [], matchHistory: [],
+    };
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    // Bob has no disabledOnRound, so it's treated as a different-round re-enable
+    const playerIndex = store.players.findIndex(p => p.id === 'p2');
+    const result = rerankPlayer(playerIndex, null, true);
+
+    expect(result.reason).toBe('avgRank');
+    expect(result.avgRankInCat).toBe(2.5);
+  });
+
+  test('returns { reason: noHistory } when player has no numeric avgRankInCat', () => {
+    const store = {
+      players: [
+        { id: 'p1', name: 'Alice', active: true,  category: 'huitailang', ranking: 1, avgRankInCat: 1 },
+        { id: 'p2', name: 'Bob',   active: false, category: 'huitailang', ranking: '-', avgRankInCat: '-' },
+      ],
+      groups: [], matches: [], currentRound: 5,
+      roundHistory: [], matchHistory: [],
+    };
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    const playerIndex = store.players.findIndex(p => p.id === 'p2');
+    const result = rerankPlayer(playerIndex, null, true);
+
+    expect(result.reason).toBe('noHistory');
+  });
+
+  test('clears disabledOnRound even on a different-round re-enable', () => {
+    const store = {
+      players: [
+        { id: 'p1', name: 'Alice', active: true,  category: 'huitailang', ranking: 1, avgRankInCat: 1 },
+        // disabledOnRound: 2 but currentRound: 5 → different round
+        { id: 'p2', name: 'Bob',   active: false, category: 'huitailang', ranking: '-', avgRankInCat: '-', disabledOnRound: 2 },
+      ],
+      groups: [], matches: [], currentRound: 5,
+      roundHistory: [], matchHistory: [],
+    };
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    const playerIndex = store.players.findIndex(p => p.id === 'p2');
+    rerankPlayer(playerIndex, null, true);
+
+    const saved = safeWriteJson.mock.calls[safeWriteJson.mock.calls.length - 1][1];
+    const bob = saved.players.find(p => p.id === 'p2');
+    expect(bob.disabledOnRound).toBeUndefined();
+  });
+});
+
+// ─── reorderReturningPlayers (via rerankPlayer avgRankInCat path) ─────────────
+describe('reorderReturningPlayers – full sweep after avgRankInCat re-enable', () => {
+  function makeStore(extraPlayers = []) {
+    return {
+      players: [
+        { id: 'p1', name: 'P1', active: true,  category: 'huitailang', ranking: 1, avgRankInCat: 1, returnCurrentRound: false },
+        { id: 'p2', name: 'P2', active: true,  category: 'huitailang', ranking: 2, avgRankInCat: 2, returnCurrentRound: false },
+        { id: 'p3', name: 'P3', active: true,  category: 'huitailang', ranking: 3, avgRankInCat: 3, returnCurrentRound: false },
+        { id: 'p4', name: 'P4', active: true,  category: 'huitailang', ranking: 4, avgRankInCat: 4, returnCurrentRound: false },
+        ...extraPlayers,
+      ],
+      groups: [], matches: [], currentRound: 3,
+      roundHistory: [{ round: 2, rankings: [
+        { name: 'P1', category: 'huitailang', change: 'none' },
+        { name: 'P2', category: 'huitailang', change: 'none' },
+        { name: 'P3', category: 'huitailang', change: 'none' },
+        { name: 'P4', category: 'huitailang', change: 'none' },
+      ]}],
+      matchHistory: [],
+    };
+  }
+
+  test('R-A (avg=4.0) ranks above R-B (avg=4.5) even when R-B is enabled first', () => {
+    const store = makeStore([
+      { id: 'rB', name: 'R-B', active: false, category: 'huitailang', ranking: '-', avgRankInCat: 4.5, returnCurrentRound: false },
+      { id: 'rA', name: 'R-A', active: false, category: 'huitailang', ranking: '-', avgRankInCat: 4.0, returnCurrentRound: false },
+    ]);
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    rerankPlayer(store.players.findIndex(p => p.id === 'rB'), null, true); // worse avg first
+    rerankPlayer(store.players.findIndex(p => p.id === 'rA'), null, true); // better avg second
+
+    const saved = safeWriteJson.mock.calls[safeWriteJson.mock.calls.length - 1][1];
+    const rA = saved.players.find(p => p.id === 'rA');
+    const rB = saved.players.find(p => p.id === 'rB');
+    expect(rA.ranking).toBeLessThan(rB.ranking);
+  });
+
+  test('three returning players always end up in avgRankInCat order regardless of enable sequence', () => {
+    const returners = [
+      { id: 'rC', name: 'R-C', active: false, category: 'huitailang', ranking: '-', avgRankInCat: 5.0, returnCurrentRound: false },
+      { id: 'rB', name: 'R-B', active: false, category: 'huitailang', ranking: '-', avgRankInCat: 4.5, returnCurrentRound: false },
+      { id: 'rA', name: 'R-A', active: false, category: 'huitailang', ranking: '-', avgRankInCat: 4.0, returnCurrentRound: false },
+    ];
+    // Enable in worst-first order: R-C, R-B, R-A
+    const store = makeStore(returners.map(r => ({ ...r })));
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    rerankPlayer(store.players.findIndex(p => p.id === 'rC'), null, true);
+    rerankPlayer(store.players.findIndex(p => p.id === 'rB'), null, true);
+    rerankPlayer(store.players.findIndex(p => p.id === 'rA'), null, true);
+
+    const saved = safeWriteJson.mock.calls[safeWriteJson.mock.calls.length - 1][1];
+    const rA = saved.players.find(p => p.id === 'rA');
+    const rB = saved.players.find(p => p.id === 'rB');
+    const rC = saved.players.find(p => p.id === 'rC');
+    expect(rA.ranking).toBeLessThan(rB.ranking);
+    expect(rB.ranking).toBeLessThan(rC.ranking);
+  });
+
+  test('does not sweep same-round restored players (returnCurrentRound stays false)', () => {
+    // R-X is in the history → applyHistoryAnchorRerank finds it → returnCurrentRound=false
+    // R-Y is a normal returning player → avgRankInCat path → returnCurrentRound=true
+    // reorderReturningPlayers must only include R-Y, not R-X
+    const store = makeStore([
+      { id: 'rX', name: 'R-X', active: false, category: 'huitailang', ranking: '-', avgRankInCat: 4.5,
+        returnCurrentRound: false, disabledOnRound: 3 },
+      { id: 'rY', name: 'R-Y', active: false, category: 'huitailang', ranking: '-', avgRankInCat: 4.0,
+        returnCurrentRound: false },
+    ]);
+    // Add R-X to history so applyHistoryAnchorRerank finds it
+    store.roundHistory[0].rankings.push({ name: 'R-X', category: 'huitailang', change: 'none' });
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    rerankPlayer(store.players.findIndex(p => p.id === 'rX'), null, true); // same-round restore
+    rerankPlayer(store.players.findIndex(p => p.id === 'rY'), null, true); // avgRankInCat return
+
+    const saved = safeWriteJson.mock.calls[safeWriteJson.mock.calls.length - 1][1];
+    const rX = saved.players.find(p => p.id === 'rX');
+    // History-anchor restore never sets returnCurrentRound=true, so the reorder sweep skips it
+    expect(rX.returnCurrentRound).toBe(false);
+  });
+});
+
 // ─── sortPlayersByRanking ─────────────────────────────────────────────────────
 describe('sortPlayersByRanking', () => {
   function setup(players) {

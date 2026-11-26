@@ -874,11 +874,77 @@ async function togglePlayerActive(id) {
   const newActiveStatus = !player.active;
 
   const response = await updateDataToServer('/api/player/', { id, active: newActiveStatus });
-  alert(response.message);
+  showRankingInfoBox(player, response);
   await syncDataFromServer();
   renderAdmin();
   renderMatch();
   renderScore();
+}
+
+// Displays a styled floating info box showing the result of enabling/disabling a player.
+// Auto-removes after 6 seconds; any previous box is dismissed first.
+function showRankingInfoBox(player, response) {
+  document.getElementById('ranking-info-box')?.remove();
+
+  const info = response?.rankingInfo || {};
+  const { rank, reason, neighborAbove, neighborAboveRank, neighborBelow, neighborBelowRank, avgRankInCat } = info;
+
+  let rankLine = '';
+  let reasonLine = '';
+  let rankColor = '#2196F3';
+
+  if (reason === 'deactivated') {
+    rankLine = '已停用';
+    reasonLine = '选手已被设为不活跃';
+    rankColor = '#f44336';
+  } else if (reason === 'restored') {
+    rankLine = `已启用 → 第 ${rank} 名`;
+    if (neighborAbove && neighborBelow) {
+      reasonLine = `恢复至上轮位置（位于 ${neighborAbove} #${neighborAboveRank} 和 ${neighborBelow} #${neighborBelowRank} 之间）`;
+    } else if (neighborAbove) {
+      reasonLine = `恢复至上轮位置（位于 ${neighborAbove} #${neighborAboveRank} 之后）`;
+    } else if (neighborBelow) {
+      reasonLine = `恢复至上轮位置（位于 ${neighborBelow} #${neighborBelowRank} 之前）`;
+    } else {
+      reasonLine = '恢复至上轮位置';
+    }
+  } else if (reason === 'avgRank') {
+    rankLine = `已启用 → 第 ${rank} 名`;
+    reasonLine = `按历史平均排名 ${avgRankInCat} 排列`;
+  } else if (reason === 'noHistory') {
+    rankLine = `已启用 → 第 ${rank} 名`;
+    reasonLine = '暂无历史记录，排至本组末位';
+  } else {
+    // Fallback for unexpected or missing rankingInfo
+    rankLine = response?.message || '操作完成';
+    reasonLine = '';
+  }
+
+  const box = document.createElement('div');
+  box.id = 'ranking-info-box';
+  box.style.cssText = [
+    'position:fixed', 'top:80px', 'left:50%', 'transform:translateX(-50%)',
+    'background:#fff', 'border:1px solid #e0e0e0', 'border-radius:8px',
+    'box-shadow:0 4px 12px rgba(0,0,0,0.15)', 'padding:16px 20px',
+    'min-width:280px', 'max-width:420px', 'z-index:9999',
+    'font-size:14px', 'line-height:1.6'
+  ].join(';');
+
+  const escapedName = escapeHtml(player.name);
+  const escapedRankLine = escapeHtml(rankLine);
+  const escapedReasonLine = escapeHtml(reasonLine);
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:15px;">${escapedName}</strong>
+      <button onclick="document.getElementById('ranking-info-box').remove()"
+        style="border:none;background:none;cursor:pointer;font-size:18px;color:#888;">×</button>
+    </div>
+    <div style="color:${rankColor};">${escapedRankLine}</div>
+    <div style="color:#666;margin-top:4px;font-size:13px;">${escapedReasonLine}</div>
+  `;
+  document.body.appendChild(box);
+  setTimeout(() => document.getElementById('ranking-info-box')?.remove(), 6000);
 }
 
 // OnClick Function for '仅缺席比赛/取消缺席' button

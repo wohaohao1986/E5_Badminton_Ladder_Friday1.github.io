@@ -125,6 +125,7 @@ describe('PUT / — update player', () => {
   });
 
   test('calls rerankPlayer with correct args when deactivating player', async () => {
+    rerankPlayer.mockReturnValue({ reason: 'deactivated' });
     const res = await request(buildApp()).put('/').send({ id: 'player-1234', active: false });
     expect(res.status).toBe(200);
     expect(rerankPlayer).toHaveBeenCalledWith(0, null, false);
@@ -132,9 +133,63 @@ describe('PUT / — update player', () => {
 
   test('calls rerankPlayer with correct args when activating player', async () => {
     mockStore.players = [samplePlayer({ active: false })];
+    rerankPlayer.mockReturnValue({ reason: 'noHistory' });
     const res = await request(buildApp()).put('/').send({ id: 'player-1234', active: true });
     expect(res.status).toBe(200);
     expect(rerankPlayer).toHaveBeenCalledWith(0, null, true);
+  });
+});
+
+// ─── PUT / — active toggle: rankingInfo in response ───────────────────────────
+describe('PUT / — active toggle returns rankingInfo', () => {
+  beforeEach(() => {
+    mockStore.players = [samplePlayer({ active: false })];
+  });
+
+  test('activating with reason restored includes rankingInfo.reason and neighbor names', async () => {
+    rerankPlayer.mockReturnValue({
+      reason: 'restored',
+      neighborAbove: 'Alice', neighborAboveRank: 1,
+      neighborBelow: 'Carol', neighborBelowRank: 3
+    });
+    const res = await request(buildApp()).put('/').send({ id: 'player-1234', active: true });
+    expect(res.status).toBe(200);
+    expect(res.body.rankingInfo).toBeDefined();
+    expect(res.body.rankingInfo.reason).toBe('restored');
+    expect(res.body.rankingInfo.neighborAbove).toBe('Alice');
+    expect(res.body.rankingInfo.neighborBelow).toBe('Carol');
+  });
+
+  test('activating with reason avgRank includes avgRankInCat in rankingInfo', async () => {
+    rerankPlayer.mockReturnValue({ reason: 'avgRank', avgRankInCat: 3.5 });
+    const res = await request(buildApp()).put('/').send({ id: 'player-1234', active: true });
+    expect(res.status).toBe(200);
+    expect(res.body.rankingInfo.reason).toBe('avgRank');
+    expect(res.body.rankingInfo.avgRankInCat).toBe(3.5);
+  });
+
+  test('activating with reason noHistory returns rankingInfo without history fields', async () => {
+    rerankPlayer.mockReturnValue({ reason: 'noHistory' });
+    const res = await request(buildApp()).put('/').send({ id: 'player-1234', active: true });
+    expect(res.status).toBe(200);
+    expect(res.body.rankingInfo.reason).toBe('noHistory');
+  });
+
+  test('deactivating player returns rankingInfo with reason deactivated', async () => {
+    mockStore.players = [samplePlayer({ active: true })];
+    rerankPlayer.mockReturnValue({ reason: 'deactivated' });
+    const res = await request(buildApp()).put('/').send({ id: 'player-1234', active: false });
+    expect(res.status).toBe(200);
+    expect(res.body.rankingInfo).toBeDefined();
+    expect(res.body.rankingInfo.reason).toBe('deactivated');
+  });
+
+  test('rankingInfo.rank reflects the player rank from the reloaded store', async () => {
+    // The store mock returns ranking: 1 (samplePlayer default) on reload
+    rerankPlayer.mockReturnValue({ reason: 'noHistory' });
+    const res = await request(buildApp()).put('/').send({ id: 'player-1234', active: true });
+    expect(res.status).toBe(200);
+    expect(typeof res.body.rankingInfo.rank).toBe('number');
   });
 });
 

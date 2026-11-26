@@ -11,7 +11,9 @@
   },
   "scripts": {
     "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:ci": "jest --runInBand",
+    "test:diagnose": "jest --runInBand --detectOpenHandles",
+    "test:e2e": "playwright test",
+    "start": "node src/server.js"
   }
 }

@@ -101,7 +101,7 @@ router.put('/', (req, res) => {
       logToFile(`Player ${playerName} deactivated`);
       msg = `选手${playerName}已被设为不活跃\n`;
     }
-    rerankPlayer(playerIndex, null, payload.active);
+    const rankingResult = rerankPlayer(playerIndex, null, payload.active);
     cleanupCategories(playerCategory);
     
     // Reload store after rerankPlayer modifies data on disk
@@ -109,6 +109,12 @@ router.put('/', (req, res) => {
     const updatedPlayer = updatedStore.players.find(p => p.id === payload.id);
     msg += `现排在第 ${updatedPlayer.ranking} 名！`;
     msg += checkAndPromptGroupingMessage(playerCategory);
+
+    logToFile('Player updated successfully');
+    return res.status(200).json({
+      message: msg,
+      rankingInfo: { rank: updatedPlayer.ranking, ...(rankingResult || {}) }
+    });
   }
 
   // Absent current round status change
