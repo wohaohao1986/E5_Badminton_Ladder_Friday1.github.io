@@ -1373,6 +1373,33 @@ function initDragAndDrop() {
         }
       }
     });
+
+    item.addEventListener('touchstart', (e) => {
+      draggedItem = item;
+      item.style.opacity = '0.5';
+    });
+    
+    item.addEventListener('touchend', (e) => {
+      item.style.opacity = '1';
+      draggedItem = null;
+    });
+
+    item.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const touch = e.touches[0];
+      const target = document.elementFromPoint(touch.clientX, touch.clientY);
+      if (target && target.classList.contains('group-size-item') && target !== draggedItem) {
+        const allItems = Array.from(document.querySelectorAll('.group-size-item'));
+        const draggedIdx = allItems.indexOf(draggedItem);
+        const targetIdx = allItems.indexOf(target);
+        
+        if (draggedIdx < targetIdx) {
+          target.parentNode.insertBefore(draggedItem, target.nextSibling);
+        } else {
+          target.parentNode.insertBefore(draggedItem, target);
+        }
+      }
+    });
   });
 }
 
