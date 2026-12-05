@@ -1,5 +1,6 @@
 jest.mock('../src/utils/fileUtils', () => ({
   DATA_FILE: 'mock-data.json',
+  MONDAY_DATA_FILE: 'mock-monday-data.json',
   ADMIN_CONFIG_FILE: 'mock-admin.json',
   safeReadJson: jest.fn(),
   safeWriteJson: jest.fn(),
@@ -22,6 +23,8 @@ jest.mock('../src/utils/dataUtils', () => {
     rearrangeGroups: jest.fn(),
     startNewSeason: jest.fn(),
     normalizeSeasonData: jest.fn(data => data),
+    getDataFile: jest.fn().mockReturnValue('mock-data.json'),
+    sessionStore: { run: jest.fn((store, fn) => fn()) },
   };
 });
 

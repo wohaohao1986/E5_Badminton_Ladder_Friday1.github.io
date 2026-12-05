@@ -1,0 +1,1117 @@
+{
+  "currentSeason": "2026/27",
+  "seasons": {
+    "2026/27": {
+      "status": "active",
+      "startDate": "2026-09-01",
+      "endDate": "2027-05-31",
+      "currentRound": 1
+    }
+  },
+  "players": [
+    {
+      "id": "player-1796500000011",
+      "name": "Richard Liu",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 3,
+      "totalNetScoreTwentyOne": 19,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 1,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 1
+    },
+    {
+      "id": "player-1796500000012",
+      "name": "Yuxing Zhang",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": 1,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 2,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 2
+    },
+    {
+      "id": "player-1796500000010",
+      "name": "Zhaohui Zhang",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -7,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 3,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 3
+    },
+    {
+      "id": "player-1796500000014",
+      "name": "Fred Zhou",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 3,
+      "totalNetScoreTwentyOne": 25,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 4,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 4
+    },
+    {
+      "id": "player-1796500000013",
+      "name": "James Jianfeng Weng",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -13,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 5,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 5
+    },
+    {
+      "id": "player-1796500000016",
+      "name": "Haibao Ding",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -7,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 6,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 6
+    },
+    {
+      "id": "player-1796500000017",
+      "name": "Yuan Dong",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -7,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 7,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 7
+    },
+    {
+      "id": "player-1796500000018",
+      "name": "Scott Ding",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 3,
+      "totalNetScoreTwentyOne": 21,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 8,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 8
+    },
+    {
+      "id": "player-1796500000015",
+      "name": "Raina",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -11,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 9,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 9
+    },
+    {
+      "id": "player-1796500000019",
+      "name": "Renyuan Li",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": 1,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 10,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 10
+    },
+    {
+      "id": "player-1796500000020",
+      "name": "Alex Meng",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -7,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 11,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 11,
+      "isAbsent": false
+    },
+    {
+      "id": "player-1796500000022",
+      "name": "Juntao Zhang",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 2,
+      "totalNetScoreTwentyOne": 17,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 12,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 12
+    },
+    {
+      "id": "player-1796500000021",
+      "name": "Liguang Wang",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -15,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 13,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 13
+    },
+    {
+      "id": "player-1796500000024",
+      "name": "Xin Luo",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 2,
+      "totalNetScoreTwentyOne": 5,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 14,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 14
+    },
+    {
+      "id": "player-1796500000025",
+      "name": "Xuan Chen",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 2,
+      "totalNetScoreTwentyOne": 1,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 15,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 15
+    },
+    {
+      "id": "player-1796500000028",
+      "name": "Aiqun Sun",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 2,
+      "totalNetScoreTwentyOne": 15,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 16,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 16
+    },
+    {
+      "id": "player-1796500000023",
+      "name": "Shaohua li",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 0,
+      "totalNetScoreTwentyOne": -23,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 17,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 17
+    },
+    {
+      "id": "player-1796500000027",
+      "name": "Xiaoming Lai",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 2,
+      "totalNetScoreTwentyOne": 7,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 18,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 18
+    },
+    {
+      "id": "player-1796500000026",
+      "name": "Carrie",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 2,
+      "totalNetScoreTwentyOne": 1,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 19,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 19
+    },
+    {
+      "id": "player-1796500000029",
+      "name": "Ping Liu",
+      "active": true,
+      "category": "100%",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 0,
+      "totalNetScoreTwentyOne": -23,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 20,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 20
+    },
+    {
+      "id": "player-1796500000004",
+      "name": "Weixin",
+      "active": true,
+      "category": "250",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 3,
+      "totalNetScoreTwentyOne": 21,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 1,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 1
+    },
+    {
+      "id": "player-1796500000002",
+      "name": "Weigang",
+      "active": true,
+      "category": "250",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -1,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 2,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 2
+    },
+    {
+      "id": "player-1796500000003",
+      "name": "Laipu Yu",
+      "active": true,
+      "category": "250",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -9,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 3,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 3
+    },
+    {
+      "id": "player-1796500000007",
+      "name": "Joe Zhao",
+      "active": true,
+      "category": "250",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 4,
+      "winsTwentyOne": 4,
+      "totalNetScoreTwentyOne": 22,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 4,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 4
+    },
+    {
+      "id": "player-1796500000001",
+      "name": "Hongbo Xu",
+      "active": true,
+      "category": "250",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 3,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -11,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 5,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 5
+    },
+    {
+      "id": "player-1796500000008",
+      "name": "Allan",
+      "active": true,
+      "category": "250",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 4,
+      "winsTwentyOne": 2,
+      "totalNetScoreTwentyOne": 11,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 6,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 6
+    },
+    {
+      "id": "player-1796500000006",
+      "name": "Chunyun Jian",
+      "active": true,
+      "category": "250",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 4,
+      "winsTwentyOne": 2,
+      "totalNetScoreTwentyOne": 0,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 7,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 7
+    },
+    {
+      "id": "player-1796500000005",
+      "name": "Supeng Liao",
+      "active": true,
+      "category": "250",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 4,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -13,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 8,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 8
+    },
+    {
+      "id": "player-1796500000009",
+      "name": "Wanjie Wang",
+      "active": true,
+      "category": "250",
+      "isDropin": false,
+      "numberOfMatchesTwentyOne": 4,
+      "winsTwentyOne": 1,
+      "totalNetScoreTwentyOne": -20,
+      "numberOfMatchesFifteen": 0,
+      "winsFifteen": 0,
+      "totalNetScoreFifteen": 0,
+      "ranking": 9,
+      "returnCurrentRound": false,
+      "roundPlayed": 1,
+      "avgRankInCat": 9
+    }
+  ],
+  "groups": [],
+  "matches": [],
+  "currentRound": 2,
+  "roundHistory": {
+    "2026/27": [
+      {
+        "round": 1,
+        "rankings": [
+          {
+            "name": "Weixin",
+            "category": "250",
+            "group": 1,
+            "netScore": 21,
+            "change": "none"
+          },
+          {
+            "name": "Weigang",
+            "category": "250",
+            "group": 1,
+            "netScore": -1,
+            "change": "none"
+          },
+          {
+            "name": "Laipu Yu",
+            "category": "250",
+            "group": 1,
+            "netScore": -9,
+            "change": "none"
+          },
+          {
+            "name": "Hongbo Xu",
+            "category": "250",
+            "group": 1,
+            "netScore": -11,
+            "change": "relegated"
+          },
+          {
+            "name": "Joe Zhao",
+            "category": "250",
+            "group": 2,
+            "netScore": 22,
+            "change": "promoted"
+          },
+          {
+            "name": "Allan",
+            "category": "250",
+            "group": 2,
+            "netScore": 11,
+            "change": "none"
+          },
+          {
+            "name": "Chunyun Jian",
+            "category": "250",
+            "group": 2,
+            "netScore": 0,
+            "change": "none"
+          },
+          {
+            "name": "Supeng Liao",
+            "category": "250",
+            "group": 2,
+            "netScore": -13,
+            "change": "none"
+          },
+          {
+            "name": "Wanjie Wang",
+            "category": "250",
+            "group": 2,
+            "netScore": -20,
+            "change": "none"
+          },
+          {
+            "name": "Richard Liu",
+            "category": "100%",
+            "group": 1,
+            "netScore": 19,
+            "change": "none"
+          },
+          {
+            "name": "Yuxing Zhang",
+            "category": "100%",
+            "group": 1,
+            "netScore": 1,
+            "change": "none"
+          },
+          {
+            "name": "Zhaohui Zhang",
+            "category": "100%",
+            "group": 1,
+            "netScore": -7,
+            "change": "none"
+          },
+          {
+            "name": "James Jianfeng Weng",
+            "category": "100%",
+            "group": 1,
+            "netScore": -13,
+            "change": "relegated"
+          },
+          {
+            "name": "Fred Zhou",
+            "category": "100%",
+            "group": 2,
+            "netScore": 25,
+            "change": "promoted"
+          },
+          {
+            "name": "Haibao Ding",
+            "category": "100%",
+            "group": 2,
+            "netScore": -7,
+            "change": "none"
+          },
+          {
+            "name": "Yuan Dong",
+            "category": "100%",
+            "group": 2,
+            "netScore": -7,
+            "change": "none"
+          },
+          {
+            "name": "Raina",
+            "category": "100%",
+            "group": 2,
+            "netScore": -11,
+            "change": "relegated"
+          },
+          {
+            "name": "Scott Ding",
+            "category": "100%",
+            "group": 3,
+            "netScore": 21,
+            "change": "promoted"
+          },
+          {
+            "name": "Renyuan Li",
+            "category": "100%",
+            "group": 3,
+            "netScore": 1,
+            "change": "none"
+          },
+          {
+            "name": "Alex Meng",
+            "category": "100%",
+            "group": 3,
+            "netScore": -7,
+            "change": "none"
+          },
+          {
+            "name": "Liguang Wang",
+            "category": "100%",
+            "group": 3,
+            "netScore": -15,
+            "change": "relegated"
+          },
+          {
+            "name": "Juntao Zhang",
+            "category": "100%",
+            "group": 4,
+            "netScore": 17,
+            "change": "promoted"
+          },
+          {
+            "name": "Xin Luo",
+            "category": "100%",
+            "group": 4,
+            "netScore": 5,
+            "change": "none"
+          },
+          {
+            "name": "Xuan Chen",
+            "category": "100%",
+            "group": 4,
+            "netScore": 1,
+            "change": "none"
+          },
+          {
+            "name": "Shaohua li",
+            "category": "100%",
+            "group": 4,
+            "netScore": -23,
+            "change": "relegated"
+          },
+          {
+            "name": "Aiqun Sun",
+            "category": "100%",
+            "group": 5,
+            "netScore": 15,
+            "change": "promoted"
+          },
+          {
+            "name": "Xiaoming Lai",
+            "category": "100%",
+            "group": 5,
+            "netScore": 7,
+            "change": "none"
+          },
+          {
+            "name": "Carrie",
+            "category": "100%",
+            "group": 5,
+            "netScore": 1,
+            "change": "none"
+          },
+          {
+            "name": "Ping Liu",
+            "category": "100%",
+            "group": 5,
+            "netScore": -23,
+            "change": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "matchHistory": {
+    "2026/27": [
+      {
+        "id": "1-250-group-1-1",
+        "round": 1,
+        "groupId": "250-group-1",
+        "team1": [
+          "player-1796500000001",
+          "player-1796500000002"
+        ],
+        "team2": [
+          "player-1796500000003",
+          "player-1796500000004"
+        ],
+        "score1": 15,
+        "score2": 21,
+        "completed": true,
+        "timestamp": 1796505856863
+      },
+      {
+        "id": "1-250-group-1-2",
+        "round": 1,
+        "groupId": "250-group-1",
+        "team1": [
+          "player-1796500000001",
+          "player-1796500000003"
+        ],
+        "team2": [
+          "player-1796500000002",
+          "player-1796500000004"
+        ],
+        "score1": 11,
+        "score2": 21,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-250-group-1-3",
+        "round": 1,
+        "groupId": "250-group-1",
+        "team1": [
+          "player-1796500000001",
+          "player-1796500000004"
+        ],
+        "team2": [
+          "player-1796500000002",
+          "player-1796500000003"
+        ],
+        "score1": 21,
+        "score2": 16,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-250-group-2-1",
+        "round": 1,
+        "groupId": "250-group-2",
+        "team1": [
+          "player-1796500000005",
+          "player-1796500000006"
+        ],
+        "team2": [
+          "player-1796500000007",
+          "player-1796500000008"
+        ],
+        "score1": 14,
+        "score2": 21,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-250-group-2-2",
+        "round": 1,
+        "groupId": "250-group-2",
+        "team1": [
+          "player-1796500000005",
+          "player-1796500000007"
+        ],
+        "team2": [
+          "player-1796500000006",
+          "player-1796500000009"
+        ],
+        "score1": 21,
+        "score2": 13,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-250-group-2-3",
+        "round": 1,
+        "groupId": "250-group-2",
+        "team1": [
+          "player-1796500000005",
+          "player-1796500000008"
+        ],
+        "team2": [
+          "player-1796500000007",
+          "player-1796500000009"
+        ],
+        "score1": 18,
+        "score2": 21,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-250-group-2-4",
+        "round": 1,
+        "groupId": "250-group-2",
+        "team1": [
+          "player-1796500000005",
+          "player-1796500000009"
+        ],
+        "team2": [
+          "player-1796500000006",
+          "player-1796500000008"
+        ],
+        "score1": 10,
+        "score2": 21,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-250-group-2-5",
+        "round": 1,
+        "groupId": "250-group-2",
+        "team1": [
+          "player-1796500000006",
+          "player-1796500000007"
+        ],
+        "team2": [
+          "player-1796500000008",
+          "player-1796500000009"
+        ],
+        "score1": 21,
+        "score2": 17,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-1-1",
+        "round": 1,
+        "groupId": "100%-group-1",
+        "team1": [
+          "player-1796500000010",
+          "player-1796500000011"
+        ],
+        "team2": [
+          "player-1796500000012",
+          "player-1796500000013"
+        ],
+        "score1": 21,
+        "score2": 15,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-1-2",
+        "round": 1,
+        "groupId": "100%-group-1",
+        "team1": [
+          "player-1796500000010",
+          "player-1796500000012"
+        ],
+        "team2": [
+          "player-1796500000011",
+          "player-1796500000013"
+        ],
+        "score1": 18,
+        "score2": 21,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-1-3",
+        "round": 1,
+        "groupId": "100%-group-1",
+        "team1": [
+          "player-1796500000010",
+          "player-1796500000013"
+        ],
+        "team2": [
+          "player-1796500000011",
+          "player-1796500000012"
+        ],
+        "score1": 11,
+        "score2": 21,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-2-1",
+        "round": 1,
+        "groupId": "100%-group-2",
+        "team1": [
+          "player-1796500000014",
+          "player-1796500000015"
+        ],
+        "team2": [
+          "player-1796500000016",
+          "player-1796500000017"
+        ],
+        "score1": 21,
+        "score2": 14,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-2-2",
+        "round": 1,
+        "groupId": "100%-group-2",
+        "team1": [
+          "player-1796500000014",
+          "player-1796500000016"
+        ],
+        "team2": [
+          "player-1796500000015",
+          "player-1796500000017"
+        ],
+        "score1": 21,
+        "score2": 12,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-2-3",
+        "round": 1,
+        "groupId": "100%-group-2",
+        "team1": [
+          "player-1796500000014",
+          "player-1796500000017"
+        ],
+        "team2": [
+          "player-1796500000015",
+          "player-1796500000016"
+        ],
+        "score1": 21,
+        "score2": 12,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-3-1",
+        "round": 1,
+        "groupId": "100%-group-3",
+        "team1": [
+          "player-1796500000018",
+          "player-1796500000019"
+        ],
+        "team2": [
+          "player-1796500000020",
+          "player-1796500000021"
+        ],
+        "score1": 21,
+        "score2": 10,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-3-2",
+        "round": 1,
+        "groupId": "100%-group-3",
+        "team1": [
+          "player-1796500000018",
+          "player-1796500000020"
+        ],
+        "team2": [
+          "player-1796500000019",
+          "player-1796500000021"
+        ],
+        "score1": 21,
+        "score2": 14,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-3-3",
+        "round": 1,
+        "groupId": "100%-group-3",
+        "team1": [
+          "player-1796500000018",
+          "player-1796500000021"
+        ],
+        "team2": [
+          "player-1796500000019",
+          "player-1796500000020"
+        ],
+        "score1": 21,
+        "score2": 18,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-4-1",
+        "round": 1,
+        "groupId": "100%-group-4",
+        "team1": [
+          "player-1796500000022",
+          "player-1796500000023"
+        ],
+        "team2": [
+          "player-1796500000024",
+          "player-1796500000025"
+        ],
+        "score1": 18,
+        "score2": 21,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-4-2",
+        "round": 1,
+        "groupId": "100%-group-4",
+        "team1": [
+          "player-1796500000022",
+          "player-1796500000024"
+        ],
+        "team2": [
+          "player-1796500000023",
+          "player-1796500000025"
+        ],
+        "score1": 21,
+        "score2": 10,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-4-3",
+        "round": 1,
+        "groupId": "100%-group-4",
+        "team1": [
+          "player-1796500000022",
+          "player-1796500000025"
+        ],
+        "team2": [
+          "player-1796500000023",
+          "player-1796500000024"
+        ],
+        "score1": 21,
+        "score2": 12,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-5-1",
+        "round": 1,
+        "groupId": "100%-group-5",
+        "team1": [
+          "player-1796500000026",
+          "player-1796500000027"
+        ],
+        "team2": [
+          "player-1796500000028",
+          "player-1796500000029"
+        ],
+        "score1": 21,
+        "score2": 17,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-5-2",
+        "round": 1,
+        "groupId": "100%-group-5",
+        "team1": [
+          "player-1796500000026",
+          "player-1796500000028"
+        ],
+        "team2": [
+          "player-1796500000027",
+          "player-1796500000029"
+        ],
+        "score1": 21,
+        "score2": 13,
+        "completed": true,
+        "timestamp": 1796505838828
+      },
+      {
+        "id": "1-100%-group-5-3",
+        "round": 1,
+        "groupId": "100%-group-5",
+        "team1": [
+          "player-1796500000026",
+          "player-1796500000029"
+        ],
+        "team2": [
+          "player-1796500000027",
+          "player-1796500000028"
+        ],
+        "score1": 10,
+        "score2": 21,
+        "completed": true,
+        "timestamp": 1796505838828
+      }
+    ]
+  }
+}

@@ -1,7 +1,4 @@
-const CATEGORIES = {
-  huitailang: '灰太狼',
-  xiyangyang: '喜羊羊'
-};
+const CATEGORIES = window.CATEGORY_NAMES;
 
 // Track expanded players in admin view
 let expandedPlayers = new Set();
@@ -93,27 +90,16 @@ function getPlayerSeasonDisplayData(player, seasonKey) {
 
 // Main data store — populated by syncDataFromServer() on page load
 let data;
-let dataOpens;
 
 // Initialize website
 async function init() {
   await syncDataFromServer();
-
-  const params = new URLSearchParams(window.location.search);
-  const opensId = params.get('opensId');
-  const tab = params.get('tab');
-
-  if (opensId) {
-    showPage('opens');
-    await deepLinkToOpens(opensId, tab || 'registration');
-  } else {
-    showPage('home');
-  }
+  showPage('home');
 }
 
 // Navigation and rendering pages
 function showPage(page) {
-  ['home', 'match', 'score', 'ranking', 'history', 'admin', 'opens'].forEach(p => {
+  ['home', 'match', 'score', 'ranking', 'history', 'admin'].forEach(p => {
     document.getElementById(`page-${p}`).classList.add('hidden');
     document.getElementById(`nav-${p}`).classList.remove('active');
   });
@@ -125,7 +111,6 @@ function showPage(page) {
   if (page === 'ranking') renderRanking();
   if (page === 'history') renderHistory();
   if (page === 'admin') renderAdmin();
-  if (page === 'opens') renderOpens();
 }
 
 function renderMatch() {
@@ -645,37 +630,6 @@ function togglePlayerButtons(playerId, event) {
   renderAdmin();
 }
 
-function renderGroupEditor() {
-  const container = document.getElementById('edit-groups-content');
-  let html = '';
-  
-  data.groups.forEach((group, gIndex) => {
-    html += `<div style="margin-bottom:20px;padding:15px;background:#f9f9f9;border-radius:6px;">
-      <h4>第 ${group.level} 组</h4>`;
-    
-    group.playerIds.forEach((playerId, pIndex) => {
-      const playerName = getPlayerName(playerId);
-      html += `<div style="display:flex;align-items:center;gap:10px;margin:10px 0;">
-        <span style="flex:1;">${playerName}</span>
-        <select onchange="movePlayerToGroup('${playerId}', ${gIndex}, this.value)" style="width:150px;">
-          <option value="">移动到...</option>`;
-      
-      data.groups.forEach((g, idx) => {
-        if (idx !== gIndex) {
-          html += `<option value="${idx}">第 ${g.level} 组</option>`;
-        }
-      });
-      
-      html += `</select>
-      </div>`;
-    });
-    
-    html += `</div>`;
-  });
-  
-  container.innerHTML = html;
-}
-
 // OnChange Function for '选择比赛' dropdown
 function updateScoreForm() {
   const matchId = document.getElementById('score-match').value;
@@ -782,9 +736,11 @@ async function changePlayerCategory(id) {
   const player = data.players.find(p => p.id === id);
   if (!player) return;
   
-  const newCat = prompt(`${player.name} 当前类别：${CATEGORIES[player.category]}\n\n请输入新类别：\n1 - 灰太狼\n2 - 喜羊羊`);
-  
-  const catMap = {'1': 'huitailang', '2': 'xiyangyang'};
+  const catKeys = Object.keys(CATEGORIES);
+  const catChoices = catKeys.map((k, i) => `${i + 1} - ${CATEGORIES[k]}`).join('\n');
+  const newCat = prompt(`${player.name} 当前类别：${CATEGORIES[player.category]}\n\n请输入新类别：\n${catChoices}`);
+
+  const catMap = Object.fromEntries(catKeys.map((k, i) => [String(i + 1), k]));
   const selectedCat = catMap[newCat];
   
   if (!selectedCat) {

@@ -409,14 +409,7 @@ function renderCurrentOpensCrossSplitPreview() {
   return html;
 }
 
-function escapeHtml(text) {
-  return String(text)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
+// escapeHtml is defined in api.js (shared across all pages)
 
 function formatPlanMiddleGroundJson(obj) {
   const q = (s) => JSON.stringify(s);

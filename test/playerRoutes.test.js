@@ -7,10 +7,12 @@ jest.mock('../src/utils/fileUtils', () => ({
 
 jest.mock('../src/utils/dataUtils', () => ({
   CATEGORIES: { huitailang: '灰太狼', xiyangyang: '喜羊羊' },
+  getCategories: () => ({ huitailang: '灰太狼', xiyangyang: '喜羊羊' }),
   currentDateTime: '01/01/2026',
   rerankPlayer: jest.fn(),
   sortPlayersByRanking: jest.fn(),
   calculatePlayerAvgRankInCat: jest.fn(),
+  getDataFile: jest.fn().mockReturnValue('mock-data.json'),
 }));
 
 const request = require('supertest');

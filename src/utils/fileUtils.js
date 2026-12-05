@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DATA_FILE = path.join(__dirname, '..', 'data', 'badminton_ladder_friday.json');
+const MONDAY_DATA_FILE = path.join(__dirname, '..', 'data', 'badminton_ladder_monday.json');
 const ADMIN_CONFIG_FILE = path.join(__dirname, '..', 'data', 'admin_config.json');
 const LOG_FILE = path.join(__dirname, '..', 'data', 'application.log');
 
@@ -109,6 +110,7 @@ function logToFile(message) {
 
 module.exports = {
   DATA_FILE,
+  MONDAY_DATA_FILE,
   ADMIN_CONFIG_FILE,
   LOG_FILE,
   safeReadJson,

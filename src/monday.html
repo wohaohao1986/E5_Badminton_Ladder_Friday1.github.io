@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E5 Badminton Ladder League Monday</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; }
+    .nav { background: #4CAF50; color: white; padding: 15px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .nav button { background: white; color: #4CAF50; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .nav button.active { background: #45a049; color: white; }
+    .container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+    .card { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    h1 { color: #4CAF50; margin-bottom: 20px; }
+    h2 { margin-bottom: 15px; font-size: 20px; }
+    h3 { margin-bottom: 10px; font-size: 16px; }
+    input, select { padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; width: 100%; }
+    button { cursor: pointer; border: none; padding: 10px 20px; border-radius: 6px; font-size: 14px; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: #4CAF50; color: white; }
+    .btn-secondary { background: #2196F3; color: white; }
+    .btn-warning { background: #FF9800; color: white; }
+    .btn-danger { background: #f44336; color: white; }
+    .btn-info { background: #9C27B0; color: white; }
+    .flex { display: flex; gap: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: #f5f5f5; font-weight: bold; }
+    .match-item { padding: 10px; border-radius: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .match-pending { background: #fff3e0; }
+    .match-completed { background: #e8f5e9; }
+    .player-item { padding: 10px; background: #f5f5f5; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .player-inactive { opacity: 0.6; background: #e0e0e0; }
+    .hidden { display: none; }
+    .mb-15 { margin-bottom: 15px; }
+    .mt-20 { margin-top: 20px; }
+    .ranking-item { padding: 10px; background: #f5f5f5; border-radius: 6px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 10000; overflow-y: auto; }
+    .modal-content { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); max-width: 500px; width: 90%; margin: 20px auto; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+    .group-size-item { padding: 10px; background: #4CAF50; color: white; border-radius: 5px; cursor: move; display: inline-block; margin: 5px; }
+  </style>
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+  <link rel="manifest" href="favicon_io/site.webmanifest">
+</head>
+<body>
+  <div class="nav">
+    <button onclick="showPage('home')" id="nav-home" class="active">首页</button>
+    <button onclick="showPage('match')" id="nav-match">当前比赛</button>
+    <button onclick="showPage('score')" id="nav-score">报分</button>
+    <button onclick="showPage('ranking')" id="nav-ranking">总排名</button>
+    <button onclick="showPage('history')" id="nav-history">历史记录</button>
+    <button onclick="showPage('admin')" id="nav-admin">管理</button>
+  </div>
+
+
+  <div class="container">
+    <div id="page-home">
+      <h1>欢迎使用 E5羽毛球俱乐部 Ladder 工具！请阅读比赛规则说明和使用说明</h1>
+      <div class="card">
+        <h2>规则说明</h2>
+        <div class="card">
+          <h3>核心规则</h3>
+          <ul style="line-height:1.8;">
+            <mark>请dropin选手填写waiver（一个球季填一次即可）：<a href="https://forms.gle/FRWXtvmBST8zT69aA" target="_blank">点击填写</a></mark>
+            <li>新选手请前往管理页面进行注册</li>
+            <li>新选手默认排在最后一名，回归选手排名请参照排名规则</li>
+            <li>周五会员享有优先报名权利，dropin的选手若没申请到，本轮比赛将无法参与</li>
+            <li>报名截止时间为每周四晚上</li>
+            <li>所有选手按排名顺序,分成4人组和5人组（4人组优先）</li>
+            <li>每人会与组内其他所有人各搭档一次，4人组一共三场21分比赛，5人组一共五场15分比赛</li>
+            <li>在一方到达局分的一半时，双方互换场地</li>
+            <li>比赛计分：抢21分/15分，组内只按净胜分排名</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>升降级规则</h3>
+          <ul style="line-height:1.8;">
+            <li>每组按本轮净胜分排名，若净胜分相同，则按原始排名排序，之后进行以下升降级操作：</li>
+            <li>第1名升级，插入上一组末尾</li>
+            <li>最后1名降级，插入下一组开头</li>
+            <li><mark>注意：</mark>首组第1名和末组最后1名不升降级</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>排名规则</h3>
+          <ul style="line-height:1.8;">
+            <li>每轮比赛后排名按照上述升降级排名排序</li>
+            <li>回归选手排名按照平均排名排序，平均排名为最近十轮比赛的平均名次</li>
+            <li>若有多名回归选手平均排名相近，则会优先保证现有选手的排名，之后回归选手之间按照平均排名进行排序</li>
+            <li>若有非回归选手本轮有启用停用操作，则按照上轮排名优先向上靠拢排序</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>使用说明</h2>
+        <div class="card">
+          <h3>选手流程</h3>
+          <ol style="line-height:1.8;">
+            <li>新选手请前往管理页面进行注册，如果是dropin请注明</li>
+            <li><strong>参加过ladder的选手无需重复注册</strong></li>
+            <li>如果本周不参加比赛，请在管理页面找到自己并停用</li>
+            <li>如果本周回归比赛，请在管理页面找到自己并启用</li>
+            <li><strong><span style="color: red;">注意：</span></strong>如果选手在本周内停用后重新启用，将丢失本周原始排名，会按照平均排名处理 <strong><span style="color: red;">（请谨慎操作）</span></strong></li>
+            <li>报名截止后请等待庄主生成分组和比赛</li>
+            <li>选手在报分页面 找到完成的比赛进行报分</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>庄主流程</h3>
+          <ol style="line-height:1.8;">
+            <li>确认dropin选手是否填写waiver：<a href="https://docs.google.com/spreadsheets/d/1tUKg1HQXhCiIMnL-Jju4-6lMlLjQMZNrk-Oi4SuUi-o/edit?resourcekey=&gid=1909231396#gid=1909231396" target="_blank">waiver名单</a></li>
+            <li>每周四晚上报名截止，庄主可酌情提醒大家确认本周是否比赛</li>
+            <li>报名截止后庄主在管理页面生成分组和比赛</li>
+            <li><strong><span style="color: red;">注意：</span>生成前请确保所有选手排名已正确设置, 自动分组目前以4人组为优先，最末的几组根据人数调整为5人组</strong></li>
+            <li>比赛全部完成后，庄主在管理页面手动结束本轮，程序会自动根据净胜分进行升降级</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>注意事项</h3>
+          <ul style="line-height:1.8;">
+            <li>请不要擅自修改其他选手的信息，如有误操作请及时联系管理员和庄主</li>
+            <li>如有比赛已经开始，则分组和比赛信息均无法修改，如有意外情况请及时联系管理员和庄主</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-match" class="hidden">
+      <h1>E5羽毛球俱乐部 Ladder League 周一 - 第 <span id="home-round">1</span> 轮</h1>
+      <div id="home-groups"></div>
+    </div>
+
+    <div id="page-score" class="hidden">
+      <h1>报分</h1>
+      <div class="card">
+        <form onsubmit="submitScore(event)">
+          <div class="mb-15">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">选择比赛</label>
+            <select id="score-match" onchange="updateScoreForm()">
+              <option value="">-- 请选择 --</option>
+            </select>
+          </div>
+          <div id="score-inputs" class="hidden">
+            <div class="mb-15">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;" id="team1-label">队伍1</label>
+              <input type="number" id="score1" min="0" placeholder="输入分数">
+            </div>
+            <div class="mb-15">
+              <label style="display: block; margin-bottom: 5px; font-weight: bold;" id="team2-label">队伍2</label>
+              <input type="number" id="score2" min="0" placeholder="输入分数">
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; font-size: 16px;">提交比分</button>
+          </div>
+        </form>
+      </div>
+      <div class="mt-20">
+        <h2>已完成比赛</h2>
+        <div id="completed-matches"></div>
+      </div>
+    </div>
+
+    <div id="page-ranking" class="hidden">
+      <h1>当前总排名</h1>
+      <div class="card">
+        <div id="ranking-list"></div>
+      </div>
+    </div>
+
+    <div id="page-history" class="hidden">
+      <h1>历史记录</h1>
+      <div id="history-content">
+        <div class="card">
+          <div class="mb-15">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">选择轮次</label>
+            <select id="round-select" onchange="updateRoundHistory()">
+              <option value="">-- 请选择 --</option>
+            </select>
+          </div>
+          <div id="round-history" class="hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-admin" class="hidden">
+      <h1>管理面板</h1>
+      
+      <div class="card">
+        <h2>分组管理</h2>
+        <div class="flex" style="flex-wrap: wrap;">
+          <button onclick="generateGroupsAndMatches()" id="btn-generate-group-match" class="btn-primary">生成本轮分组和比赛（管理员）</button>
+          <button onclick="finishRound()" class="btn-warning">本轮结束（升降级）（管理员）</button>
+          <button onclick="resetPlayersInGroup()" class="btn-warning">重置一个分组（管理员）</button>
+        </div>
+        <div id="current-groups" class="mt-20"></div>
+      </div>
+
+      <div class="card">
+        <h2>添加选手</h2>
+        <div class="flex" style="flex-wrap: wrap; gap: 8px; align-items: center;">
+          <select id="new-player-category" style="width:120px; flex-shrink: 0;">
+            <option value="100%">百分百</option>
+            <option value="250">250</option>
+          </select>
+          <input type="text" id="new-player-name" placeholder="输入选手姓名" style="flex: 1; min-width: 80px; max-width: 180px;">
+          <label style="display: flex; align-items: center; white-space: nowrap; flex-shrink: 0; order: 5;">
+            <input type="checkbox" id="dropin-checkbox">
+            <span style="margin-left: 5px; font-size: 14px;">Drop-in</span>
+          </label>
+          <button onclick="addPlayer()" class="btn-primary" style="flex-shrink: 0;">添加</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>排名管理 （绿底为周五会员，紫底为dropin）（<span id="player-count">0</span>人，<span id="active-count">0</span>人参赛）</h2>
+        <div id="player-ranking-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>统计信息</h2>
+        <p>当前轮次：第 <span id="stat-round">1</span> 轮</p>
+        <p>总选手数：<span id="stat-players">0</span> 人</p>
+        <p>本轮参赛：<span id="stat-active">0</span> 人</p>
+        <p>分组数：<span id="stat-groups">0</span> 组</p>
+        <p>本轮比赛：<span id="stat-matches">0</span> 场</p>
+        <p>已完成：<span id="stat-completed">0</span> 场</p>
+      </div>
+
+      <div id="season-card" class="card"></div>
+
+      <div class="card">
+        <h2>测试</h2>
+        <button onclick="autoFillScores()" class="btn-danger">随机报分（测试用）</button>
+        <button onclick="calculatePlayerStats()" class="btn-danger">计算数据（测试用）</button>
+        <button onclick="calculateAvgRanking()" class="btn-danger">计算平均排名（测试用）</button>
+      </div>
+    </div>
+  </div>
+
+  <script>window.LADDER_SESSION = '/monday';</script>
+  <script>window.CATEGORY_NAMES = { '100%': '百分百', '250': '250' };</script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

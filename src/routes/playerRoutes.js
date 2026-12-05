@@ -1,16 +1,16 @@
 const express = require('express');
-const { DATA_FILE, safeReadJson, safeWriteJson, logToFile } = require('../utils/fileUtils');
-const { CATEGORIES, currentDateTime, rerankPlayer, sortPlayersByRanking, calculatePlayerAvgRankInCat } = require('../utils/dataUtils');
+const { safeReadJson, safeWriteJson, logToFile } = require('../utils/fileUtils');
+const { getCategories, currentDateTime, rerankPlayer, sortPlayersByRanking, calculatePlayerAvgRankInCat, getDataFile } = require('../utils/dataUtils');
 const router = express.Router();
 
 // Helper: load and init store
 function loadStore() {
-  return safeReadJson(DATA_FILE, { players: [], groups: [], matches: [] });
+  return safeReadJson(getDataFile(), { players: [], groups: [], matches: [] });
 }
 
 // Helper: save store
 function saveStore(store) {
-  safeWriteJson(DATA_FILE, store);
+  safeWriteJson(getDataFile(), store);
 }
 
 // Helper: validate payload
@@ -37,7 +37,7 @@ router.post('/', (req, res) => {
     newP.ranking = rankedPlayersInCat.length + 1; // set rank to last
     newP.returnCurrentRound = false; // default to false
     playersStore.players.push(newP);
-    logToFile(`Request to Add a new player, name: ${newP.name}, category: ${CATEGORIES[newP.category]}`);
+    logToFile(`Request to Add a new player, name: ${newP.name}, category: ${getCategories()[newP.category]}`);
     const message = checkAndPromptGroupingMessage(newP.category, playersStore);
     saveStore(playersStore);
     sortPlayersByRanking();
@@ -66,13 +66,13 @@ router.put('/', (req, res) => {
   if ('category' in payload) {
     const oldCategory = currentPlayer.category;
     const playerName = currentPlayer.name;
-    logToFile(`Player ${playerName}, category changed from ${CATEGORIES[oldCategory]} to ${CATEGORIES[payload.category]}`);
+    logToFile(`Player ${playerName}, category changed from ${getCategories()[oldCategory]} to ${getCategories()[payload.category]}`);
     changePlayerCategory(playerIndex, payload.category);
     cleanupCategories(oldCategory, payload.category);
     let updatedPlayer = loadStore().players.find(p => p.id === payload.id);
-    msg += `选手${updatedPlayer.name}已从${CATEGORIES[oldCategory]}移至${CATEGORIES[payload.category]}分组\n`;
+    msg += `选手${updatedPlayer.name}已从${getCategories()[oldCategory]}移至${getCategories()[payload.category]}分组\n`;
     msg += `平均排名为${updatedPlayer.avgRankInCat}，现排在第${updatedPlayer.ranking}名\n`;
-    msg += `请重新生成${CATEGORIES[oldCategory]}和${CATEGORIES[payload.category]}分组\n`;
+    msg += `请重新生成${getCategories()[oldCategory]}和${getCategories()[payload.category]}分组\n`;
     msg += checkAndPromptGroupingMessage(oldCategory);
     msg += checkAndPromptGroupingMessage(payload.category);
   }
@@ -149,7 +149,7 @@ router.put('/delete', (req, res) => {
   cleanupCategories(player.category);
   sortPlayersByRanking();
   logToFile(`Player ${player.name} deleted successfully`);
-  const msg = `选手${player.name}已被删除\n请重新生成${CATEGORIES[player.category]}分组`;
+  const msg = `选手${player.name}已被删除\n请重新生成${getCategories()[player.category]}分组`;
   res.status(201).json({ message: msg });
 });
 
@@ -180,13 +180,13 @@ function checkAndPromptGroupingMessage(category, store = null) {
   let message = '';
   
   if (total < 4) {
-    message = `${CATEGORIES[category]}只有${total}人，至少需要4人才能分组`;
+    message = `${getCategories()[category]}只有${total}人，至少需要4人才能分组`;
   }
   else if (total === 7 || total === 6 || total === 11) {
-    message = `${CATEGORIES[category]}现有人数无法分组（${total}人），建议调整至4、5、8、10人或更多`;
+    message = `${getCategories()[category]}现有人数无法分组（${total}人），建议调整至4、5、8、10人或更多`;
   }
   else {
-    message = `${CATEGORIES[category]}现有${total}人参赛\n可以生成分组了，请在分组管理中点击“生成本轮分组”按钮`;
+    message = `${getCategories()[category]}现有${total}人参赛\n可以生成分组了，请在分组管理中点击"生成本轮分组"按钮`;
   }
   return message;
 }

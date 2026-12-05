@@ -8,9 +8,11 @@ const SERVER_BASE = (function(){
   return 'http://localhost:80';
 })();
 
+const LADDER_SESSION = (typeof window !== 'undefined' && window.LADDER_SESSION) ? window.LADDER_SESSION : '';
+
 // HTTP POST request
 function addDataToServer(path, payload) {
-  const url = `${SERVER_BASE}${path}`;
+  const url = `${SERVER_BASE}${LADDER_SESSION}${path}`;
   return fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -25,7 +27,7 @@ function addDataToServer(path, payload) {
 
 // HTTP PUT request
 function updateDataToServer(path, payload) {
-  const url = `${SERVER_BASE}${path}`;
+  const url = `${SERVER_BASE}${LADDER_SESSION}${path}`;
   return fetch(url, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
@@ -40,7 +42,7 @@ function updateDataToServer(path, payload) {
 
 // HTTP GET request
 function getFromServer(path) {
-  const url = `${SERVER_BASE}${path}`;
+  const url = `${SERVER_BASE}${LADDER_SESSION}${path}`;
   return fetch(url, {
     method: 'GET',
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' },
@@ -57,7 +59,7 @@ function getFromServer(path) {
 function deleteFromServer(path, payload) {
   // send DELETE to server and return the fetch promise so caller can await it
   try {
-    return fetch(`${SERVER_BASE}${path}`, {
+    return fetch(`${SERVER_BASE}${LADDER_SESSION}${path}`, {
       method: 'DELETE',
       headers: { 'Content-Type': 'application/json' },
       body: payload ? JSON.stringify(payload) : undefined
@@ -159,5 +161,13 @@ function promptForAdminCredentials() {
 // Sync data from server
 async function syncDataFromServer() {
   data = await getFromServer('/api/main');
-  dataOpens = await getFromServer('/api/opens');
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }

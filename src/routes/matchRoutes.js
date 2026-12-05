@@ -1,5 +1,6 @@
 const express = require('express');
-const { DATA_FILE, safeReadJson, safeWriteJson, logToFile } = require('../utils/fileUtils');
+const { safeReadJson, safeWriteJson, logToFile } = require('../utils/fileUtils');
+const { getDataFile } = require('../utils/dataUtils');
 
 const router = express.Router();
 
@@ -10,7 +11,7 @@ router.post('/', (req, res) => {
     return res.status(400).json({ error: 'Empty payload' });
   }
 
-  const matchesStore = safeReadJson(DATA_FILE, { matches: [] });
+  const matchesStore = safeReadJson(getDataFile(), { matches: [] });
   const matchesToAdd = Array.isArray(payload) ? payload : [payload];
   const duplicates = [];
   const added = [];
@@ -30,7 +31,7 @@ router.post('/', (req, res) => {
   });
 
   if (added.length > 0) {
-    safeWriteJson(DATA_FILE, matchesStore);
+    safeWriteJson(getDataFile(), matchesStore);
   }
 
   if (duplicates.length === 0) {
@@ -50,11 +51,11 @@ router.put('/', (req, res) => {
   if (!payload || !payload.id) {
     return res.status(400).json({ error: 'Invalid payload. Required: id' });
   }
-  const matchesStore = safeReadJson(DATA_FILE, { matches: [] });
+  const matchesStore = safeReadJson(getDataFile(), { matches: [] });
   const matchIndex = matchesStore.matches.findIndex(m => m.id === payload.id);
   if (matchIndex !== -1) {
     matchesStore.matches[matchIndex] = { ...matchesStore.matches[matchIndex], ...payload };
-    safeWriteJson(DATA_FILE, matchesStore);
+    safeWriteJson(getDataFile(), matchesStore);
     logToFile(`Match ${payload.id} updated with score ${payload.score1} : ${payload.score2}`);
     res.json({ message: 'Match updated successfully', entry: matchesStore.matches[matchIndex] });
   } else {

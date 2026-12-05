@@ -1,6 +1,13 @@
-const { DATA_FILE, ADMIN_CONFIG_FILE, safeReadJson, safeWriteJson, logToFile } = require('./fileUtils');
+const { DATA_FILE, MONDAY_DATA_FILE, ADMIN_CONFIG_FILE, safeReadJson, safeWriteJson, logToFile } = require('./fileUtils');
+const { AsyncLocalStorage } = require('async_hooks');
+const sessionStore = new AsyncLocalStorage();
+const getDataFile = () => sessionStore.getStore() || DATA_FILE;
 const CATEGORIES = { huitailang: '灰太狼', xiyangyang: '喜羊羊' };
 const CATEGORY_ORDER = ['huitailang', 'xiyangyang'];
+const MONDAY_CATEGORIES = { '250': '250', '100%': '百分百' };
+const MONDAY_CATEGORY_ORDER = ['100%', '250'];
+const getCategories = () => getDataFile() === MONDAY_DATA_FILE ? MONDAY_CATEGORIES : CATEGORIES;
+const getCategoryOrder = () => getDataFile() === MONDAY_DATA_FILE ? MONDAY_CATEGORY_ORDER : CATEGORY_ORDER;
 
 // Helper: Calculate season for a given date (YYYY/YY format)
 // Season runs Sept-May, so if month is 9-12, it's (YYYY)/(YY+1), else (YYYY-1)/(YY)
@@ -171,7 +178,7 @@ const currentDateTime = () => new Date().toLocaleString('en-US', {
 });
 
 // ========== CORE HELPERS ==========
-const loadData = () => normalizeSeasonData(safeReadJson(DATA_FILE, DEFAULT_DATA));
+const loadData = () => normalizeSeasonData(safeReadJson(getDataFile(), DEFAULT_DATA));
 const getActivePlayers = (data, cat) => data.players.filter(p => p.active && p.category === cat).sort((a, b) => a.ranking - b.ranking);
 const findPlayer = (data, cond) => data.players.find(cond);
 const findPlayerIndex = (data, cond) => data.players.findIndex(cond);
@@ -241,14 +248,14 @@ function generateGroups() {
   const newGroups = [];
   const messages = {};
   
-  Object.keys(CATEGORIES).forEach(cat => {
+  Object.keys(getCategories()).forEach(cat => {
     const activePlayers = getActivePlayers(data, cat);
     const total = activePlayers.length;
-    messages[cat] = CATEGORIES[cat] + '分组情况：\n';
+    messages[cat] = getCategories()[cat] + '分组情况：\n';
     
-    if (total < 4) { messages[cat] += CATEGORIES[cat] + '只有' + total + '人，至少需要4人才能分组\n'; return; }
+    if (total < 4) { messages[cat] += getCategories()[cat] + '只有' + total + '人，至少需要4人才能分组\n'; return; }
     // Invalid: 6, 7, 11 cannot be split into groups of 4-5
-    if (total === 6 || total === 7 || total === 11) { messages[cat] += CATEGORIES[cat] + '无法分组，请调整人数\n'; return; }
+    if (total === 6 || total === 7 || total === 11) { messages[cat] += getCategories()[cat] + '无法分组，请调整人数\n'; return; }
     
     const groupSizes = calculateGroupSizes(total);
     let playerIndex = 0;
@@ -261,7 +268,7 @@ function generateGroups() {
   });
   
   data.groups = newGroups;
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
   return Object.values(messages).join('');
 }
 
@@ -269,7 +276,7 @@ function generateMatches() {
   const data = loadData();
   data.matches = getMatchesByRound(data.matches, data.currentRound).length === 0 ? data.matches : data.matches.filter(m => m.round !== data.currentRound);
   data.groups.forEach(group => data.matches.push(...generateRoundRobinMatches(group.playerIds, data.currentRound, group.id)));
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
   return `为本轮的 ${data.groups.length} 组生成了比赛`;
 }
 
@@ -520,7 +527,7 @@ function rerankPlayer(playerIndex, rank, isActive, isCategoryChange = false) {
     }
   }
 
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
   sortPlayersByRanking();
 
   // Reorder returning players AFTER sortPlayersByRanking has given every player a
@@ -529,7 +536,7 @@ function rerankPlayer(playerIndex, rank, isActive, isCategoryChange = false) {
   if (needsReorder) {
     const cleanData = loadData();
     reorderReturningPlayers(cleanData, player.category);
-    safeWriteJson(DATA_FILE, cleanData);
+    safeWriteJson(getDataFile(), cleanData);
     sortPlayersByRanking();
   }
 
@@ -539,21 +546,21 @@ function rerankPlayer(playerIndex, rank, isActive, isCategoryChange = false) {
 function sortPlayersByRanking() {
   const data = loadData();
   data.players.sort((a, b) => {
-    const catCmp = CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category);
+    const catCmp = getCategoryOrder().indexOf(a.category) - getCategoryOrder().indexOf(b.category);
     if (catCmp !== 0) return catCmp;
     const activeCmp = (a.active ? 0 : 1) - (b.active ? 0 : 1);
     if (activeCmp !== 0) return activeCmp;
     return (typeof a.ranking === 'number' ? a.ranking : Infinity) - (typeof b.ranking === 'number' ? b.ranking : Infinity);
   });
   
-  CATEGORY_ORDER.forEach(cat => {
+  getCategoryOrder().forEach(cat => {
     getActivePlayers(data, cat).forEach((p, idx) => {
       const pIdx = findPlayerIndex(data, pl => pl.id === p.id);
       if (pIdx !== -1) data.players[pIdx].ranking = idx + 1;
     });
   });
   
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
 }
 
 // ========== ROUND FINISHING ==========
@@ -574,7 +581,7 @@ function finishRound() {
   const roundRankingsToChange = [];
   const categoryMessages = {};
   
-  Object.keys(CATEGORIES).forEach(cat => {
+  Object.keys(getCategories()).forEach(cat => {
     const catGroups = data.groups.filter(g => g.category === cat).sort((a, b) => a.level - b.level);
     if (catGroups.length === 0) return;
     
@@ -612,7 +619,7 @@ function finishRound() {
       if (pIdx !== -1) data.players[pIdx].ranking = idx + 1;
     });
     
-    categoryMessages[cat] = `\n=== ${CATEGORIES[cat]} ===\n排名上升：${promoted.join(', ')}\n排名下降：${relegated.join(', ')}\n`;
+    categoryMessages[cat] = `\n=== ${getCategories()[cat]} ===\n排名上升：${promoted.join(', ')}\n排名下降：${relegated.join(', ')}\n`;
   });
   
   // Support both old array format and new season-based object format
@@ -663,7 +670,7 @@ function finishRound() {
   data.groups.length = 0;
   data.currentRound++;
   
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
   calculateAllPlayerAvgRankInCat();
   
   return '本轮比赛结束，升降名次详情如下：\n' + Object.values(categoryMessages).join('') + '请截图保存本轮升降名次详情以备查阅！';
@@ -694,7 +701,7 @@ function calculatePlayerStats() {
     updatePlayerMatchStats(player, getPlayerMatches(currentSeasonMatches, player.id), 21);
     updatePlayerMatchStats(player, getPlayerMatches(currentSeasonMatches, player.id), 15);
   });
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
 }
 
 function _computeAvgRankForPlayer(data, playerName) {
@@ -745,18 +752,18 @@ function _computeAvgRankForPlayer(data, playerName) {
 function calculatePlayerAvgRankInCat(playerName) {
   const data = loadData();
   _computeAvgRankForPlayer(data, playerName);
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
 }
 
 const calculateAllPlayerAvgRankInCat = () => {
   const data = loadData();
   data.players.forEach(p => _computeAvgRankForPlayer(data, p.name));
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
 };
 
 // ========== RESET & SCORING ==========
 function resetGroupLogic(groupId, playerIds) {
-  const data = safeReadJson(DATA_FILE, DEFAULT_DATA);
+  const data = safeReadJson(getDataFile(), DEFAULT_DATA);
   const group = data.groups.find(g => g.id === groupId);
   if (!group) throw new Error('Group not found');
   
@@ -770,7 +777,7 @@ function resetGroupLogic(groupId, playerIds) {
     if (player) { player.active = false; player.ranking = '-'; }
   });
   
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
   return `${group.category}第${group.level}组 已重置，当前有 ${playerIds.length} 名选手`;
 }
 
@@ -797,7 +804,7 @@ function autoFillScores() {
     }
   });
   
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
   return '随机报分完成';
 }
 
@@ -869,9 +876,9 @@ function rearrangeGroups(data, category, newGroupSizes, currentRound) {
   // Add new matches
   data.matches.push(...newMatches);
   
-  const successMsg = `${CATEGORIES[category]}: 从 [${previousArrangement.join(',')}] 重新排列为 [${newGroupSizes.join(',')}]`;
+  const successMsg = `${getCategories()[category]}: 从 [${previousArrangement.join(',')}] 重新排列为 [${newGroupSizes.join(',')}]`;
   logToFile(successMsg);
-  return { success: true, message: `${CATEGORIES[category]}已重新排列为${newGroupSizes.join(',')}` };
+  return { success: true, message: `${getCategories()[category]}已重新排列为${newGroupSizes.join(',')}` };
 }
 
 // ========== SEASON MANAGEMENT ==========
@@ -946,14 +953,15 @@ function startNewSeason() {
   data.roundHistory[newSeason] = [];
   data.matchHistory[newSeason] = [];
   
-  safeWriteJson(DATA_FILE, data);
+  safeWriteJson(getDataFile(), data);
   logToFile(`新赛季已启动：${newSeason}（上一赛季：${oldSeason}）`);
   
   return { success: true, message: `新赛季 ${newSeason} 已启动！所有选手的平均排名已保留，比赛轮次已重置。` };
 }
 
 module.exports = {
-  CATEGORIES, currentDateTime, sortPlayersByRanking, generateGroups, generateMatches, generateGroupsAndMatches,
+  CATEGORIES, getCategories, getCategoryOrder, currentDateTime, sortPlayersByRanking, generateGroups, generateMatches, generateGroupsAndMatches,
   rerankPlayer, finishRound, autoFillScores, calculatePlayerStats, calculatePlayerAvgRankInCat, calculateAllPlayerAvgRankInCat, resetGroupLogic, rearrangeGroups,
-  getCurrentSeason, startNewSeason, normalizeSeasonData
+  getCurrentSeason, startNewSeason, normalizeSeasonData,
+  sessionStore, getDataFile,
 };
