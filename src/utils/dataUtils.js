@@ -325,9 +325,15 @@ function findClosestPlayerInRanking(ranking, positions, activePlayersInCat) {
   return null;
 }
 
-function calculateTargetRank(player, lastRoundRanking, activePlayersInCat) {
+function calculateTargetRank(player, lastRoundRanking, activePlayersInCat, data) {
   // Players with no average rank (never played) go to the end of the list
-  if (typeof player.avgRankInCat !== 'number') return activePlayersInCat.length + 1;
+  if (typeof player.avgRankInCat !== 'number') {
+    // Fallback to lastKnownRank if available
+    if (typeof player.lastKnownRank === 'number') {
+      return Math.max(1, Math.min(player.lastKnownRank, activePlayersInCat.length + 1));
+    }
+    return activePlayersInCat.length + 1;
+  }
 
   let targetRank = Math.ceil(player.avgRankInCat);
   
@@ -362,7 +368,16 @@ function calculateTargetRank(player, lastRoundRanking, activePlayersInCat) {
     return minRank + 1 < maxRank ? minRank + 1 : maxRank - 1;
   }
   
-  return closestFloor ? closestFloor.ranking + 1 : closestCeil?.ranking ?? Math.ceil(player.avgRankInCat);
+  // Final fallback: use lastKnownRank if avgRankInCat fails
+  const finalRank = closestFloor ? closestFloor.ranking + 1 : closestCeil?.ranking ?? Math.ceil(player.avgRankInCat);
+  if (finalRank <= 0 || !Number.isFinite(finalRank)) {
+    if (typeof player.lastKnownRank === 'number') {
+      return Math.max(1, Math.min(player.lastKnownRank, activePlayersInCat.length + 1));
+    }
+    return activePlayersInCat.length + 1;
+  }
+  
+  return finalRank;
 }
 
 function adjustRankByNeighbors(player, activePlayersInCat) {
@@ -453,8 +468,13 @@ function applyHistoryAnchorRerank(data, player) {
   const insertAfterIdx = neighborAbove != null
     ? tempPlayers.findIndex(p => p.id === neighborAbove.id) + 1
     : (neighborBelow ? tempPlayers.findIndex(p => p.id === neighborBelow.id) : tempPlayers.length);
-  player.ranking = tempPlayers[insertAfterIdx].ranking + 1; // approximate; sortPlayersByRanking corrects it
-  tempPlayers.splice(insertAfterIdx, 0, player);
+  
+  // Safety check: ensure insertAfterIdx is within bounds
+  const safeIdx = Math.min(insertAfterIdx, tempPlayers.length);
+  const rankAtIdx = safeIdx > 0 ? tempPlayers[safeIdx - 1]?.ranking : 0;
+  player.ranking = typeof rankAtIdx === 'number' ? rankAtIdx + 1 : safeIdx + 1;
+  
+  tempPlayers.splice(safeIdx, 0, player);
   data.players = tempPlayers;
   player.returnCurrentRound = false; // restored to same round — no missed competition
 
@@ -499,7 +519,7 @@ function rerankPlayer(playerIndex, rank, isActive, isCategoryChange = false) {
       }
 
       if (!usedHistoryAnchor) {
-        // Existing avgRankInCat logic (unchanged for different-round re-enables)
+        // Different-round re-enable: prioritize lastKnownRank as a fallback
         const lastRoundRanking = getLastRoundRankingInCategory(player.category);
         const activePlayersInCat = getActivePlayers(data, player.category);
         let targetRank = calculateTargetRank(player, lastRoundRanking, activePlayersInCat, data);
@@ -521,6 +541,10 @@ function rerankPlayer(playerIndex, rank, isActive, isCategoryChange = false) {
 
       delete player.disabledOnRound;
     } else {
+      // Store rank BEFORE setting it to '-' (when disabling)
+      if (typeof player.ranking === 'number' && !player.lastKnownRank) {
+        player.lastKnownRank = player.ranking;
+      }
       player.disabledOnRound = data.currentRound; // remember when the player was disabled
       player.ranking = '-';
       reason = { reason: 'deactivated' };
