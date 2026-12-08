@@ -7,6 +7,17 @@ class BasePage {
   constructor(page) {
     this.page = page;
     this.BASE_URL = 'http://localhost:3000';
+
+    if (!this.page.__e2eHandlersBound) {
+      this.page.on('dialog', async dialog => {
+        try {
+          await dialog.accept();
+        } catch (_error) {
+          // Ignore dialogs from pages that are already navigating away.
+        }
+      });
+      this.page.__e2eHandlersBound = true;
+    }
   }
 
   /**
@@ -14,8 +25,17 @@ class BasePage {
    * @param {string} path - Path to HTML file (e.g., 'friday.html')
    */
   async goto(path) {
-    await this.page.goto(`${this.BASE_URL}/${path}`);
-    await this.page.waitForLoadState('domcontentloaded');
+    await this.page.goto(`${this.BASE_URL}/${path}`, { waitUntil: 'domcontentloaded' });
+    await this.page.waitForFunction(
+      () => typeof window.showPage === 'function',
+      null,
+      { timeout: 10000 }
+    );
+    await this.page.evaluate(async () => {
+      if (typeof data === 'undefined' && typeof window.init === 'function') {
+        await window.init();
+      }
+    });
   }
 
   /**
@@ -139,6 +159,21 @@ class BasePage {
    */
   async hasSuccess() {
     return await this.isVisible('.success-message, .alert-success');
+  }
+
+  /**
+   * Fill and submit admin auth modal when it appears.
+   */
+  async authenticateAdminIfPrompted() {
+    const isShown = await this.page
+      .waitForSelector('#admin-modal', { state: 'visible', timeout: 1500 })
+      .then(() => true)
+      .catch(() => false);
+    if (!isShown) return;
+
+    await this.page.fill('#admin-modal input[type="text"]', 'e5admin');
+    await this.page.fill('#admin-modal input[type="password"]', 'e5ladder');
+    await this.page.click('#admin-modal button:has-text("确定")');
   }
 
   // =========================================================================

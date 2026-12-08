@@ -16,11 +16,11 @@ class GroupsPage extends BasePage {
   }
 
   get groupsDisplay() {
-    return '#groups-display, [id*="groups"], .groups-container';
+    return '#current-groups';
   }
 
   get groupCards() {
-    return '.group-card, [class*="group"], [data-testid*="group"]';
+    return '#current-groups > div[style*="padding:10px"]';
   }
 
   get modal() {
@@ -36,24 +36,22 @@ class GroupsPage extends BasePage {
    */
   async goto() {
     await super.goto('friday.html');
-    // Click admin tab to access group management
     await this.click('#nav-admin');
-    // Wait for admin page to load
-    await this.page.waitForTimeout(500);
+    await this.waitForElement('#page-admin');
+    await this.waitForElement(this.generateGroupButton);
   }
 
   /**
    * Generate groups 
    */
   async createGroups() {
-    try {
-      // Click generate groups button
-      await this.click(this.generateGroupButton);
-      // Wait for groups to be generated
-      await this.page.waitForTimeout(1500);
-    } catch (e) {
-      console.log('Could not generate groups:', e.message);
-    }
+    await this.click(this.generateGroupButton);
+    await this.authenticateAdminIfPrompted();
+    await this.page.waitForFunction(
+      () => typeof data !== 'undefined' && Array.isArray(data.groups) && data.groups.length > 0,
+      null,
+      { timeout: 10000 }
+    );
   }
 
   /**
@@ -61,14 +59,11 @@ class GroupsPage extends BasePage {
    * @returns {Promise<number>}
    */
   async getGroupCount() {
-    try {
-      const groups = await this.page.locator(this.groupCards).count();
-      return groups > 0 ? groups : 0;
-    } catch (e) {
-      // Fallback: try to count table rows
-      const rows = await this.page.locator('table tbody tr').count();
-      return Math.max(0, rows);
-    }
+    const groups = await this.page.evaluate(() => {
+      const currentGroups = Array.isArray(data?.groups) ? data.groups : [];
+      return currentGroups.length;
+    });
+    return groups;
   }
 
   /**
@@ -77,17 +72,15 @@ class GroupsPage extends BasePage {
    * @returns {Promise<string[]>}
    */
   async getGroupPlayers(groupIndex) {
-    try {
-      const groups = await this.page.locator(this.groupCards).all();
-      if (groupIndex >= groups.length) return [];
-      
-      const groupElement = groups[groupIndex];
-      const playerText = await groupElement.textContent();
-      // Parse player names from text (comma-separated or line-separated)
-      return playerText?.split(/[,\n]/).map(p => p.trim()).filter(p => p) || [];
-    } catch (e) {
-      return [];
-    }
+    const groupedPlayers = await this.page.evaluate(() => {
+      const groups = Array.isArray(data?.groups) ? data.groups : [];
+      const getName = id => {
+        const player = (data?.players || []).find(p => p.id === id);
+        return player ? player.name : id;
+      };
+      return groups.map(g => (g.playerIds || []).map(getName));
+    });
+    return groupedPlayers[groupIndex] || [];
   }
 
   /**
@@ -95,14 +88,7 @@ class GroupsPage extends BasePage {
    * @returns {Promise<boolean>}
    */
   async groupsAreDisplayed() {
-    try {
-      const display = await this.page.locator(this.groupsDisplay).isVisible();
-      return display;
-    } catch (e) {
-      // Fallback: check if any group cards exist
-      const count = await this.getGroupCount();
-      return count > 0;
-    }
+    return (await this.getGroupCount()) > 0;
   }
 
   /**
@@ -110,21 +96,10 @@ class GroupsPage extends BasePage {
    * @returns {Promise<number>}
    */
   async getTotalPlayersInGroups() {
-    try {
-      const groups = await this.page.locator(this.groupCards).all();
-      let total = 0;
-      
-      for (const group of groups) {
-        const text = await group.textContent();
-        // Count player-like entries (heuristic: entries that look like names)
-        const players = text?.split(/[,\n]/).filter(p => p.trim() && !p.includes('分组') && !p.includes('Group')) || [];
-        total += players.length;
-      }
-      
-      return total;
-    } catch (e) {
-      return 0;
-    }
+    return await this.page.evaluate(() => {
+      const groups = Array.isArray(data?.groups) ? data.groups : [];
+      return groups.reduce((sum, group) => sum + (Array.isArray(group.playerIds) ? group.playerIds.length : 0), 0);
+    });
   }
 
   /**
@@ -132,13 +107,10 @@ class GroupsPage extends BasePage {
    * @returns {Promise<number>}
    */
   async getAvailablePlayers() {
-    try {
-      // Try to find player pool or available players count
-      const playerItems = await this.page.locator('.player-item, [data-testid="player"], [id*="player"]').count();
-      return playerItems > 0 ? playerItems : 0;
-    } catch (e) {
-      return 0;
-    }
+    return await this.page.evaluate(() => {
+      const players = Array.isArray(data?.players) ? data.players : [];
+      return players.filter(p => p.active).length;
+    });
   }
 
   /**

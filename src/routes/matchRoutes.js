@@ -1,6 +1,8 @@
 const express = require('express');
 const { safeReadJson, safeWriteJson, logToFile } = require('../utils/fileUtils');
 const { getDataFile } = require('../utils/dataUtils');
+const { ERROR_CODES } = require('../constants/errorCodes');
+const { sendError } = require('../utils/errorResponses');
 
 const router = express.Router();
 
@@ -8,7 +10,7 @@ const router = express.Router();
 router.post('/', (req, res) => {
   const payload = req.body;
   if (!payload || (Array.isArray(payload) ? payload.length === 0 : Object.keys(payload).length === 0)) {
-    return res.status(400).json({ error: 'Empty payload' });
+    return sendError(res, 400, ERROR_CODES.EMPTY_PAYLOAD, '请求体不能为空');
   }
 
   const matchesStore = safeReadJson(getDataFile(), { matches: [] });
@@ -49,7 +51,7 @@ router.post('/', (req, res) => {
 router.put('/', (req, res) => {
   const payload = req.body;
   if (!payload || !payload.id) {
-    return res.status(400).json({ error: 'Invalid payload. Required: id' });
+    return sendError(res, 400, ERROR_CODES.INVALID_PAYLOAD, 'Invalid payload. Required: id');
   }
   const matchesStore = safeReadJson(getDataFile(), { matches: [] });
   const matchIndex = matchesStore.matches.findIndex(m => m.id === payload.id);
@@ -59,7 +61,7 @@ router.put('/', (req, res) => {
     logToFile(`Match ${payload.id} updated with score ${payload.score1} : ${payload.score2}`);
     res.json({ message: 'Match updated successfully', entry: matchesStore.matches[matchIndex] });
   } else {
-    res.status(404).json({ error: 'Match not found' });
+    sendError(res, 404, ERROR_CODES.MATCH_NOT_FOUND, 'Match not found');
   }
 });
 

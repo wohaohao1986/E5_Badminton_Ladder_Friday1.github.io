@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1-huitailang-group-1-1",
+    "round": 1,
+    "groupId": "huitailang-group-1",
+    "team1": ["player-test-001", "player-test-003"],
+    "team2": ["player-test-002", "player-test-004"],
+    "score1": 21,
+    "score2": 15,
+    "completed": true
+  },
+  {
+    "id": "1-huitailang-group-1-2",
+    "round": 1,
+    "groupId": "huitailang-group-1",
+    "team1": ["player-test-001", "player-test-004"],
+    "team2": ["player-test-002", "player-test-003"],
+    "score1": 19,
+    "score2": 21,
+    "completed": true
+  },
+  {
+    "id": "1-huitailang-group-1-3",
+    "round": 1,
+    "groupId": "huitailang-group-1",
+    "team1": ["player-test-001", "player-test-002"],
+    "team2": ["player-test-003", "player-test-004"],
+    "score1": null,
+    "score2": null,
+    "completed": false
+  }
+]

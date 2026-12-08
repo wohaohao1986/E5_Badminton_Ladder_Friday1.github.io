@@ -1,6 +1,8 @@
 const express = require('express');
 const { safeReadJson, safeWriteJson, logToFile } = require('../utils/fileUtils');
 const { getCategories, currentDateTime, rerankPlayer, sortPlayersByRanking, calculatePlayerAvgRankInCat, getDataFile } = require('../utils/dataUtils');
+const { ERROR_CODES } = require('../constants/errorCodes');
+const { sendError } = require('../utils/errorResponses');
 const router = express.Router();
 
 // Helper: load and init store
@@ -17,7 +19,7 @@ function saveStore(store) {
 function requirePayload(req, res) {
   const payload = req.body;
   if (!payload || Object.keys(payload).length === 0) {
-    res.status(400).json({ error: 'Empty payload' });
+    sendError(res, 400, ERROR_CODES.EMPTY_PAYLOAD, '请求体不能为空');
     return null;
   }
   return payload;
@@ -56,7 +58,7 @@ router.put('/', (req, res) => {
   const playerIndex = playersStore.players.findIndex(p => p.id === payload.id);
   if (playerIndex === -1) {
     logToFile(`Player not found for update, client send: ${JSON.stringify(payload)}`);
-    return res.status(404).json({ error: 'Player not found' });
+    return sendError(res, 404, ERROR_CODES.PLAYER_NOT_FOUND, 'Player not found');
   }
 
   let msg = '';
@@ -140,7 +142,7 @@ router.put('/delete', (req, res) => {
 
   let playersStore = loadStore();
   const player = playersStore.players.find(p => p.id === playerId);
-  if (!player) return res.status(404).json({ error: 'Player not found' });
+  if (!player) return sendError(res, 404, ERROR_CODES.PLAYER_NOT_FOUND, 'Player not found');
 
   playersStore.players = playersStore.players.filter(p => p.id !== playerId);
   saveStore(playersStore);

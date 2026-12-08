@@ -17,8 +17,9 @@ module.exports = {
     javaScriptEnabled: true,
   },
   // Fail the whole Playwright run if it exceeds this wall-clock time.
-  globalTimeout: 120000,
+  globalTimeout: 600000,
   timeout: 30000,
+  workers: 1,
   
   // Web server configuration
   // Server should be started manually or via CI pipeline

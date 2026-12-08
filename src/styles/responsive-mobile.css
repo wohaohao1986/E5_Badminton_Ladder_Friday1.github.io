@@ -1,0 +1,519 @@
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE (<480px)
+   Mobile-first breakpoint styles
+   ============================================ */
+
+/* Use @media (max-width: 479px) to target devices smaller than 480px */
+
+@media (max-width: 479px) {
+
+  /* ============================================
+     ROOT SIZING OVERRIDES
+     ============================================ */
+  
+  :root {
+    /* Font size adjustments for small screens */
+    --font-size-sm: 12px;
+    --font-size-base: 14px;
+    --font-size-md: 15px;
+    --font-size-lg: 18px;
+    --font-size-xl: 20px;
+    
+    /* Reduced spacing for mobile */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --spacing-xl: 20px;
+    
+    /* Smaller gaps for flexbox/grid */
+    --gap-sm: 8px;
+    --gap-md: 12px;
+    --gap-lg: 16px;
+    
+    /* Adjust padding scale */
+    --padding-xs: 4px;
+    --padding-sm: 8px;
+    --padding-md: 12px;
+    --padding-lg: 16px;
+  }
+
+  /* ============================================
+     BODY & BASE TYPOGRAPHY
+     ============================================ */
+  
+  body {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  h1 {
+    font-size: 18px;
+    margin-bottom: var(--spacing-md);
+  }
+
+  h2 {
+    font-size: 16px;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  h3 {
+    font-size: 15px;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  /* ============================================
+     NAVIGATION BAR - MOBILE STACK
+     ============================================ */
+  
+  .nav {
+    padding: var(--spacing-md);
+    gap: var(--gap-sm);
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .nav button {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 12px;
+    flex: 1 1 calc(50% - 4px);
+    min-width: 100px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .nav button:nth-child(2n) {
+    margin-left: auto;
+  }
+
+  /* ============================================
+     CONTAINER & PADDING
+     ============================================ */
+  
+  .container {
+    padding: var(--spacing-md);
+    max-width: 100%;
+  }
+
+  .card {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+
+  /* ============================================
+     BUTTONS
+     ============================================ */
+  
+  button {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 13px;
+    min-height: 36px;
+    min-width: auto;
+  }
+
+  .btn-primary,
+  .btn-success,
+  .btn-warning,
+  .btn-danger {
+    width: 100%;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  button:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ============================================
+     FORMS & INPUTS
+     ============================================ */
+  
+  input,
+  select,
+  textarea {
+    font-size: 14px;
+    min-height: 36px;
+    width: 100%;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    box-sizing: border-box;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: auto;
+    min-height: auto;
+  }
+
+  label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-size: 13px;
+  }
+
+  fieldset {
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+
+  /* ============================================
+     FIELDSET & GROUPED BUTTONS
+     ============================================ */
+  
+  fieldset button {
+    width: 100%;
+    display: block;
+    margin-top: var(--spacing-xs);
+  }
+
+  fieldset legend {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  /* ============================================
+     TABLES - MOBILE FRIENDLY
+     ============================================ */
+  
+  table {
+    font-size: 12px;
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--spacing-md);
+  }
+
+  th,
+  td {
+    padding: var(--spacing-xs) var(--spacing-sm) !important;
+    text-align: center;
+    border: 1px solid #ddd;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  th {
+    background-color: #f0f7f0;
+    font-weight: bold;
+    font-size: 11px;
+  }
+
+  td {
+    font-size: 12px;
+  }
+
+  /* Allow horizontal scroll for tables if needed */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .table-wrapper:after {
+    content: "← 滑动查看更多 →";
+    display: block;
+    font-size: 11px;
+    color: #999;
+    text-align: center;
+    padding: var(--spacing-xs) 0;
+  }
+
+  /* ============================================
+     RANKING ITEM (EXPANDABLE PLAYER)
+     ============================================ */
+  
+  .ranking-item {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  .ranking-item > div {
+    flex: 1 1 100%;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .ranking-item button {
+    flex: 1 1 calc(50% - 4px);
+    margin: var(--spacing-xs) var(--spacing-xs) 0 0;
+    font-size: 11px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  .ranking-item button:nth-child(2n) {
+    margin-right: 0;
+  }
+
+  /* ============================================
+     MODALS & DIALOGS
+     ============================================ */
+  
+  .modal-overlay {
+    padding: var(--spacing-md);
+  }
+
+  .modal-content {
+    max-width: 90vw;
+    width: 100%;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+  }
+
+  .modal-content h2 {
+    font-size: 15px;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .modal-content button {
+    width: 100%;
+    margin-top: var(--spacing-xs);
+  }
+
+  /* ============================================
+     FLEX & GRID ADJUSTMENTS
+     ============================================ */
+  
+  .flex-row {
+    flex-direction: column;
+  }
+
+  .flex-row > * {
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .flex-row > *:last-child {
+    margin-bottom: 0;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  /* ============================================
+     MATCH CARDS
+     ============================================ */
+  
+  .match-card {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .match-card h3 {
+    font-size: 14px;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .team-info {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-size: 13px;
+  }
+
+  .team-score {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin: var(--spacing-sm) 0;
+  }
+
+  /* ============================================
+     INLINE STYLES OVERRIDES
+     ============================================ */
+  
+  div[style*="display: flex"] {
+    flex-direction: column;
+  }
+
+  div[style*="display: flex"] > * {
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /* Override inline widths for forms */
+  input[style*="max-width"],
+  select[style*="max-width"],
+  textarea[style*="max-width"] {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* ============================================
+     TEXT & CONTENT
+     ============================================ */
+  
+  .text-sm {
+    font-size: 11px;
+  }
+
+  .text-md {
+    font-size: 13px;
+  }
+
+  .text-lg {
+    font-size: 15px;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .text-left {
+    text-align: left;
+  }
+
+  /* ============================================
+     SPACING UTILITIES
+     ============================================ */
+  
+  .mb-20 {
+    margin-bottom: var(--spacing-md) !important;
+  }
+
+  .mt-20 {
+    margin-top: var(--spacing-md) !important;
+  }
+
+  .mb-10 {
+    margin-bottom: var(--spacing-xs) !important;
+  }
+
+  .mt-10 {
+    margin-top: var(--spacing-xs) !important;
+  }
+
+  .p-10 {
+    padding: var(--spacing-xs) !important;
+  }
+
+  .p-20 {
+    padding: var(--spacing-md) !important;
+  }
+
+  /* ============================================
+     SPECIAL COMPONENTS
+     ============================================ */
+  
+  /* Season selector */
+  #season-selector {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  #season-selector label {
+    margin-bottom: 0;
+  }
+
+  #season-selector select {
+    width: 100%;
+  }
+
+  /* Score form */
+  #score-form {
+    padding: var(--spacing-md);
+  }
+
+  #score-match,
+  #score-round {
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /* ============================================
+     TOUCH TARGETS
+     ============================================ */
+  
+  /* Ensure all interactive elements are at least 44x44px */
+  button,
+  a,
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 36px;
+    min-width: 36px;
+  }
+
+  /* ============================================
+     HORIZONTAL SCROLL FIX
+     ============================================ */
+  
+  /* Ensure nothing causes horizontal overflow */
+  * {
+    max-width: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* ============================================
+     VISIBILITY & DISPLAY
+     ============================================ */
+  
+  .hidden {
+    display: none !important;
+  }
+
+  .show {
+    display: block !important;
+  }
+
+  /* Hide desktop-only elements on mobile */
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: block !important;
+  }
+
+  /* ============================================
+     COLOR & CONTRAST (ENSURE READABILITY)
+     ============================================ */
+  
+  /* Ensure text has sufficient contrast on mobile */
+  .text-muted {
+    color: #666;
+    font-size: 12px;
+  }
+
+  .text-error {
+    color: #d32f2f;
+    font-size: 13px;
+  }
+
+  .text-success {
+    color: #388e3c;
+    font-size: 13px;
+  }
+
+  .text-warning {
+    color: #f57c00;
+    font-size: 13px;
+  }
+
+  /* ============================================
+     BORDER & SHADOW REDUCTION
+     ============================================ */
+  
+  .card {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .modal-content {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+} /* End @media (max-width: 479px) */

@@ -1,32 +1,85 @@
-# E5 Badminton Ladder Tool
+# E5 Badminton Ladder Friday
 
-A Node.js Web application to handle ladder system, dedicately designed for E5 Badminton Club
+E5 Badminton Ladder is a Node.js + Express + vanilla JavaScript tournament management app for:
 
-## Installation
+- Friday Ladder
+- Monday Ladder
+- Opens (公开赛)
 
-### On Windows: 
-1. Download and install Node.js from offical website: https://nodejs.org/en/download
+It manages player registration, ranking, group generation, match generation, score submission, and round/season transitions.
 
-2. Add Node.js root directory to PATH environment variable
+## Tech stack
 
-3. Open command prompt or Powershell, verify installation
-```bash
-node -v
+- Node.js
+- Express
+- Vanilla JavaScript (frontend)
+- JSON file persistence
+- Jest (unit/integration tests)
+- Playwright (E2E tests)
+
+## Project structure
+
+```text
+src/
+  server.js              # Express server + API mounting
+  app.js                 # Main frontend page navigation/bootstrap
+  app-*.js               # Modular ladder frontend logic
+  opens.js               # Opens frontend logic
+  routes/                # Express route modules
+  utils/                 # Core ladder/opens algorithms + helpers
+  data/                  # Local JSON storage (ignored in git for runtime data)
+
+docs/
+  ARCHITECTURE.md
+  GLOSSARY.md
+  ERROR_CODES.md
+  PLAYWRIGHT_FAILURE_SUMMARY.md
 ```
 
-## Usage
-In root directory
+## Setup
+
+1. Install Node.js (LTS recommended): https://nodejs.org/
+2. Install dependencies:
+
 ```bash
-# install required packages
 npm install
-# install PM2 globally
-npm install pm2 -g
-
-# run server
-pm2 start ./src/server.js
 ```
 
-## Contributing
+## Run locally
 
-Pull requests are welcome. For major changes, please open an issue first
-to discuss what you would like to change.
+```bash
+npm start
+```
+
+Default URL:
+
+- `http://localhost:80/friday.html`
+- `http://localhost:80/monday.html`
+- `http://localhost:80/opens.html`
+
+## Testing
+
+Unit/integration tests:
+
+```bash
+npm test
+```
+
+E2E tests:
+
+```bash
+npm run test:e2e
+```
+
+## Key documentation
+
+- [Architecture](./docs/ARCHITECTURE.md)
+- [Glossary](./docs/GLOSSARY.md)
+- [Error codes](./docs/ERROR_CODES.md)
+- [Playwright stabilization and results](./docs/PLAYWRIGHT_FAILURE_SUMMARY.md)
+
+## Notes
+
+- Runtime data/log files are intentionally excluded by `.gitignore`.
+- Put temporary planning/report artifacts in `docs/local-reports/` (this folder is git-ignored).
+- This project currently assumes local JSON-file persistence (no external database).

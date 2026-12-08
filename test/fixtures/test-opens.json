@@ -1,0 +1,39 @@
+[
+  {
+    "id": "AYJE2E-2026-03-08",
+    "name": "AYJE2E",
+    "date": "2026-03-08",
+    "categories": [
+      {
+        "id": "A",
+        "males": [
+          { "id": "player-test-001", "name": "Test Player A" },
+          { "id": "player-test-002", "name": "Test Player B" }
+        ],
+        "females": [
+          { "id": "player-test-003", "name": "Test Player C" },
+          { "id": "player-test-004", "name": "Test Player D" }
+        ]
+      }
+    ],
+    "groups": {
+      "males": [
+        { "ht": ["player-test-001"], "xy": ["player-test-002"] }
+      ],
+      "females": [
+        { "ht": ["player-test-003"], "xy": ["player-test-004"] }
+      ]
+    },
+    "matches": [
+      {
+        "type": "males",
+        "group": 1,
+        "team1": ["Test Player A", "Test Player C"],
+        "team2": ["Test Player B", "Test Player D"],
+        "completed": false,
+        "score1": null,
+        "score2": null
+      }
+    ]
+  }
+]

@@ -251,9 +251,24 @@ test.beforeEach(async ({ page }) => {
           }
           normalizeAllRankings();
         }
+        const rankingInfo = typeof payload.active === 'boolean'
+          ? payload.active
+            ? {
+                rank: player?.ranking,
+                reason: 'restored',
+                neighborAbove: 'Alice',
+                neighborAboveRank: 1,
+                neighborBelow: 'Carol',
+                neighborBelowRank: 3,
+              }
+            : { reason: 'deactivated' }
+          : undefined;
         return {
           ok: true,
-          json: async () => ({ message: '选手信息已更新' }),
+          json: async () => ({
+            message: '选手信息已更新',
+            ...(rankingInfo ? { rankingInfo } : {}),
+          }),
         };
       }
 
@@ -401,6 +416,14 @@ test('admin page supports player edits, toggles, and deletions', async ({ page }
   await bobRow.click();
   await bobRow.getByRole('button', { name: '停用', exact: true }).click();
   await expect(page.locator('#active-count')).toHaveText('7');
+  await expect(page.locator('#ranking-info-box')).toContainText('已停用');
+
+  await bobRow.click();
+  await bobRow.getByRole('button', { name: '启用', exact: true }).click();
+  await expect(page.locator('#active-count')).toHaveText('8');
+  await expect(page.locator('#ranking-info-box')).toContainText('已启用');
+  await expect(page.locator('#ranking-info-box')).toContainText('第');
+  await expect(page.locator('#ranking-info-box')).toContainText('恢复至上轮位置');
 
   const graceRow = page.locator('#player-ranking-list .ranking-item').filter({ hasText: 'Grace' }).first();
   await graceRow.click();

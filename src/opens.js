@@ -13,11 +13,11 @@ function renderOpens() {
     <h3>添加新公开赛</h3>
     <form onsubmit="submitNewOpens(event)" style="display:grid;gap:10px;">
       <div>
-        <label style="display:block;margin-bottom:5px;font-weight:bold;">场次名称</label>
+        <label for="opens-name" style="display:block;margin-bottom:5px;font-weight:bold;">场次名称</label>
         <input type="text" id="opens-name" placeholder="输入场次名称" required style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;box-sizing:border-box;">
       </div>
       <div>
-        <label style="display:block;margin-bottom:5px;font-weight:bold;">日期</label>
+        <label for="opens-date" style="display:block;margin-bottom:5px;font-weight:bold;">日期</label>
         <input type="date" id="opens-date" required style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;box-sizing:border-box;">
       </div>
       <button type="submit" class="btn-primary" style="padding:10px;width:100%;">提交新公开赛</button>
@@ -64,7 +64,7 @@ async function handleOpensSelect() {
     const opensResponse = await getFromServer(`/api/opens/${opensId}`);
     renderOpensDetail(opensResponse);
   } catch (err) {
-    console.warn('Failed to fetch opens detail:', err);
+    console.error('Failed to fetch opens detail:', err);
   }
 }
 
@@ -87,7 +87,7 @@ function renderOpensDetail(opens) {
 
     <div id="tab-players-content">
       <div style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <label style="font-weight:bold;white-space:nowrap;">队伍数量</label>
+        <label for="import-num-teams" style="font-weight:bold;white-space:nowrap;">队伍数量</label>
         <select id="import-num-teams" style="padding:6px 10px;border:1px solid #ddd;border-radius:4px;">
           <option value="2">2队</option>
           <option value="3">3队</option>
@@ -104,7 +104,7 @@ function renderOpensDetail(opens) {
       <form onsubmit="submitGeneratePairPlan(event)" style="display:grid;gap:10px;">
         <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
           <div>
-            <label style="display:block;margin-bottom:5px;font-weight:bold;">队伍数量</label>
+            <label for="pairplan-num-teams" style="display:block;margin-bottom:5px;font-weight:bold;">队伍数量</label>
             <select id="pairplan-num-teams" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
               <option value="2">2队（经典 A vs B）</option>
               <option value="3">3队</option>
@@ -114,35 +114,35 @@ function renderOpensDetail(opens) {
             </select>
           </div>
           <div>
-            <label style="display:block;margin-bottom:5px;font-weight:bold;">男子人数 nM</label>
+            <label for="pairplan-nm" style="display:block;margin-bottom:5px;font-weight:bold;">男子人数 nM</label>
             <input type="number" id="pairplan-nm" min="2" value="6" required style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
           </div>
           <div>
-            <label style="display:block;margin-bottom:5px;font-weight:bold;">女子人数 nF</label>
+            <label for="pairplan-nf" style="display:block;margin-bottom:5px;font-weight:bold;">女子人数 nF</label>
             <input type="number" id="pairplan-nf" min="2" value="6" required style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
           </div>
           <div>
-            <label style="display:block;margin-bottom:5px;font-weight:bold;">男子场次上限</label>
+            <label for="pairplan-max-males" style="display:block;margin-bottom:5px;font-weight:bold;">男子场次上限</label>
             <input type="number" id="pairplan-max-males" min="0" value="16" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
           </div>
           <div>
-            <label style="display:block;margin-bottom:5px;font-weight:bold;">女子场次上限</label>
+            <label for="pairplan-max-females" style="display:block;margin-bottom:5px;font-weight:bold;">女子场次上限</label>
             <input type="number" id="pairplan-max-females" min="0" placeholder="可选" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
           </div>
           <div>
-            <label style="display:block;margin-bottom:5px;font-weight:bold;">每个混合组场次上限</label>
+            <label for="pairplan-max-cross" style="display:block;margin-bottom:5px;font-weight:bold;">每个混合组场次上限</label>
             <input type="number" id="pairplan-max-cross" min="0" placeholder="可选" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
           </div>
           <div>
-            <label style="display:block;margin-bottom:5px;font-weight:bold;">候选方案数量</label>
+            <label for="pairplan-alternatives" style="display:block;margin-bottom:5px;font-weight:bold;">候选方案数量</label>
             <input type="number" id="pairplan-alternatives" min="1" max="10" value="3" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
           </div>
           <div>
-            <label style="display:block;margin-bottom:5px;font-weight:bold;">随机种子（可选）</label>
+            <label for="pairplan-seed" style="display:block;margin-bottom:5px;font-weight:bold;">随机种子（可选）</label>
             <input type="text" id="pairplan-seed" placeholder="例如 opens-2026-03-16" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
           </div>
           <div>
-            <label style="display:block;margin-bottom:5px;font-weight:bold;">女子最多出场次数</label>
+            <label for="pairplan-female-appear" style="display:block;margin-bottom:5px;font-weight:bold;">女子最多出场次数</label>
             <input type="number" id="pairplan-female-appear" min="1" value="3" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
           </div>
         </div>
@@ -165,18 +165,18 @@ function renderOpensDetail(opens) {
     <div id="tab-scores-content" style="display:none;">
       <form onsubmit="submitOpensScore(event)" style="display:grid;gap:10px;">
         <div>
-          <label style="display:block;margin-bottom:5px;font-weight:bold;">选择比赛</label>
+          <label for="opens-score-match" style="display:block;margin-bottom:5px;font-weight:bold;">选择比赛</label>
           <select id="opens-score-match" onchange="updateOpensScoreForm()" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
             <option value="">-- 请选择 --</option>
           </select>
         </div>
         <div id="opens-score-inputs" style="display:none;">
           <div style="margin-bottom:15px;">
-            <label style="display:block;margin-bottom:5px;font-weight:bold;" id="opens-team1-label">队伍1</label>
+            <label for="opens-score1" style="display:block;margin-bottom:5px;font-weight:bold;" id="opens-team1-label">队伍1</label>
             <input type="number" id="opens-score1" min="0" placeholder="输入分数" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
           </div>
           <div style="margin-bottom:15px;">
-            <label style="display:block;margin-bottom:5px;font-weight:bold;" id="opens-team2-label">队伍2</label>
+            <label for="opens-score2" style="display:block;margin-bottom:5px;font-weight:bold;" id="opens-team2-label">队伍2</label>
             <input type="number" id="opens-score2" min="0" placeholder="输入分数" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;">
           </div>
           <button type="submit" class="btn-primary" style="width:100%;padding:10px;">提交比分</button>
@@ -1123,12 +1123,12 @@ function loadRegistrationData(opens) {
     <h4 style="margin:0 0 12px 0;">报名（仅限非 Ladder 选手）</h4>
     <form onsubmit="submitRegistration(event)" style="display:grid;gap:12px;">
       <div>
-        <label style="font-weight:bold;display:block;margin-bottom:5px;">姓名</label>
+        <label for="reg-external-name" style="font-weight:bold;display:block;margin-bottom:5px;">姓名</label>
         <input type="text" id="reg-external-name" placeholder="输入选手姓名" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;box-sizing:border-box;">
       </div>
 
       <div>
-        <label style="font-weight:bold;display:block;margin-bottom:5px;">性别</label>
+        <label for="reg-gender" style="font-weight:bold;display:block;margin-bottom:5px;">性别</label>
         <select id="reg-gender" style="padding:8px;border:1px solid #ddd;border-radius:4px;width:100%;box-sizing:border-box;">
           <option value="males">男</option>
           <option value="females">女</option>
@@ -1223,7 +1223,7 @@ async function deepLinkToOpens(opensId, tab) {
       if (tab) switchOpensTab(tab);
     }
   } catch (err) {
-    console.warn('Failed to deep-link to opens:', err);
+    console.error('Failed to deep-link to opens:', err);
   }
 }
 

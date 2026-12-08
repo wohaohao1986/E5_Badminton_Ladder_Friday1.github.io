@@ -1,0 +1,867 @@
+/* ============================================
+   RESPONSIVE DESIGN - DESKTOP (768px+)
+   Desktop & large screen optimization
+   ============================================ */
+
+/* Use @media (min-width: 768px) for desktop devices and above */
+
+@media (min-width: 768px) {
+
+  /* ============================================
+     ROOT SIZING OVERRIDES
+     ============================================ */
+  
+  :root {
+    /* Font sizes optimized for desktop viewing */
+    --font-size-sm: 13px;
+    --font-size-base: 16px;
+    --font-size-md: 15px;
+    --font-size-lg: 20px;
+    --font-size-xl: 24px;
+    
+    /* Full spacing scale for desktop */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 20px;
+    --spacing-xl: 24px;
+    
+    /* Gaps for desktop flexbox/grid */
+    --gap-sm: 8px;
+    --gap-md: 12px;
+    --gap-lg: 20px;
+    
+    /* Full padding scale */
+    --padding-xs: 4px;
+    --padding-sm: 8px;
+    --padding-md: 16px;
+    --padding-lg: 24px;
+  }
+
+  /* ============================================
+     BODY & BASE TYPOGRAPHY
+     ============================================ */
+  
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  h2 {
+    font-size: 20px;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  h3 {
+    font-size: 18px;
+    margin-bottom: var(--spacing-md);
+  }
+
+  h4 {
+    font-size: 16px;
+    margin-bottom: var(--spacing-md);
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ============================================
+     NAVIGATION BAR - DESKTOP LAYOUT
+     ============================================ */
+  
+  .nav {
+    padding: var(--spacing-lg);
+    gap: var(--gap-lg);
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .nav button {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 16px;
+    flex: 0 1 auto;
+    min-width: auto;
+    white-space: nowrap;
+  }
+
+  .nav button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  /* ============================================
+     CONTAINER & PADDING
+     ============================================ */
+  
+  .container {
+    padding: var(--spacing-xl);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .card {
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: box-shadow var(--transition-normal), transform var(--transition-fast);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  /* ============================================
+     BUTTONS - DESKTOP SIZING
+     ============================================ */
+  
+  button {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 16px;
+    min-height: 44px;
+    min-width: auto;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary,
+  .btn-success,
+  .btn-warning,
+  .btn-danger {
+    width: auto;
+    display: inline-block;
+    margin-bottom: 0;
+    margin-right: var(--spacing-md);
+  }
+
+  .btn-primary:last-child,
+  .btn-success:last-child,
+  .btn-warning:last-child,
+  .btn-danger:last-child {
+    margin-right: 0;
+  }
+
+  /* ============================================
+     FORMS & INPUTS - DESKTOP LAYOUT
+     ============================================ */
+  
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 44px;
+    width: auto;
+    min-width: 200px;
+    padding: var(--spacing-md) var(--spacing-lg);
+    box-sizing: border-box;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+  }
+
+  label {
+    display: inline-block;
+    margin-bottom: var(--spacing-md);
+    margin-right: var(--spacing-lg);
+    font-size: 15px;
+    font-weight: var(--font-weight-normal);
+  }
+
+  fieldset {
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-xl);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-secondary);
+  }
+
+  /* ============================================
+     FIELDSET & GROUPED BUTTONS - INLINE
+     ============================================ */
+  
+  fieldset button {
+    display: inline-block;
+    width: auto;
+    margin-top: var(--spacing-md);
+    margin-right: var(--spacing-md);
+    margin-bottom: 0;
+  }
+
+  fieldset button:last-child {
+    margin-right: 0;
+  }
+
+  fieldset legend {
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-lg);
+    padding: 0 var(--spacing-md);
+  }
+
+  /* ============================================
+     TABLES - FULL DESKTOP LAYOUT
+     ============================================ */
+  
+  table {
+    font-size: 15px;
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--spacing-xl);
+    background-color: var(--color-white);
+  }
+
+  th,
+  td {
+    padding: var(--spacing-md) var(--spacing-lg) !important;
+    text-align: center;
+    border: 1px solid var(--color-border);
+    white-space: nowrap;
+  }
+
+  th {
+    background-color: var(--color-primary-light);
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    color: var(--color-primary);
+  }
+
+  tr:hover {
+    background-color: var(--color-bg-secondary);
+  }
+
+  td {
+    font-size: 14px;
+  }
+
+  /* Allow table to overflow naturally at large widths */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .table-wrapper:after {
+    content: "";
+    display: none;
+  }
+
+  /* ============================================
+     RANKING ITEM (EXPANDABLE PLAYER) - INLINE
+     ============================================ */
+  
+  .ranking-item {
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-secondary);
+    transition: box-shadow var(--transition-fast);
+  }
+
+  .ranking-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .ranking-item > div {
+    flex: 1 1 auto;
+    margin-bottom: 0;
+    margin-right: var(--spacing-lg);
+  }
+
+  .ranking-item > div:last-child {
+    margin-right: 0;
+  }
+
+  .ranking-item button {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+    margin-right: var(--spacing-md);
+    font-size: 14px;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .ranking-item button:last-child {
+    margin-right: 0;
+  }
+
+  /* ============================================
+     MODALS & DIALOGS - DESKTOP SIZING
+     ============================================ */
+  
+  .modal-overlay {
+    padding: var(--spacing-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-content {
+    max-width: 600px;
+    width: 90%;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-white);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .modal-content h2 {
+    font-size: 20px;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .modal-content button {
+    display: inline-block;
+    width: auto;
+    margin-right: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+  }
+
+  .modal-content button:last-child {
+    margin-right: 0;
+  }
+
+  /* ============================================
+     FLEX & GRID - MULTI-COLUMN LAYOUTS
+     ============================================ */
+  
+  .flex-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--gap-lg);
+  }
+
+  .flex-row > * {
+    flex: 1 1 calc(50% - var(--gap-lg));
+  }
+
+  .flex-row.flex-3 > * {
+    flex: 1 1 calc(33.33% - var(--gap-lg));
+  }
+
+  .flex-row.flex-4 > * {
+    flex: 1 1 calc(25% - var(--gap-lg));
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-lg);
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--gap-lg);
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: var(--gap-lg);
+  }
+
+  /* ============================================
+     MATCH CARDS - MULTI-COLUMN GRID
+     ============================================ */
+  
+  .match-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: var(--spacing-lg);
+    margin-bottom: 0;
+    width: auto;
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition-normal), transform var(--transition-fast);
+  }
+
+  .match-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+
+  .match-card h3 {
+    font-size: 16px;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .team-info {
+    display: inline-block;
+    margin-bottom: var(--spacing-md);
+    margin-right: var(--spacing-lg);
+    font-size: 14px;
+  }
+
+  .team-score {
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    margin: var(--spacing-lg) 0;
+  }
+
+  .match-card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--gap-lg);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  /* ============================================
+     INLINE STYLES OVERRIDES
+     ============================================ */
+  
+  div[style*="display: flex"] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--gap-lg);
+  }
+
+  div[style*="display: flex"] > * {
+    width: auto;
+    margin-bottom: 0;
+  }
+
+  /* Allow inline widths for forms */
+  input[style*="max-width"],
+  select[style*="max-width"],
+  textarea[style*="max-width"] {
+    max-width: 300px;
+    width: auto;
+  }
+
+  /* ============================================
+     TEXT & CONTENT
+     ============================================ */
+  
+  .text-sm {
+    font-size: 13px;
+  }
+
+  .text-md {
+    font-size: 15px;
+  }
+
+  .text-lg {
+    font-size: 18px;
+  }
+
+  .text-xl {
+    font-size: 20px;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .text-left {
+    text-align: left;
+  }
+
+  .text-right {
+    text-align: right;
+  }
+
+  /* ============================================
+     SPACING UTILITIES - DESKTOP SCALE
+     ============================================ */
+  
+  .mb-20 {
+    margin-bottom: var(--spacing-xl) !important;
+  }
+
+  .mt-20 {
+    margin-top: var(--spacing-xl) !important;
+  }
+
+  .mb-10 {
+    margin-bottom: var(--spacing-sm) !important;
+  }
+
+  .mt-10 {
+    margin-top: var(--spacing-sm) !important;
+  }
+
+  .p-10 {
+    padding: var(--spacing-sm) !important;
+  }
+
+  .p-20 {
+    padding: var(--spacing-lg) !important;
+  }
+
+  /* ============================================
+     SPECIAL COMPONENTS - DESKTOP LAYOUT
+     ============================================ */
+  
+  /* Season selector - inline on desktop */
+  #season-selector {
+    display: flex;
+    flex-direction: row;
+    gap: var(--spacing-lg);
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  #season-selector label {
+    margin-bottom: 0;
+    white-space: nowrap;
+    font-weight: var(--font-weight-bold);
+  }
+
+  #season-selector select {
+    width: auto;
+    min-width: 150px;
+  }
+
+  /* Score form - multi-column on desktop */
+  #score-form {
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: row;
+    gap: var(--spacing-lg);
+    align-items: flex-end;
+  }
+
+  #score-match,
+  #score-round {
+    width: auto;
+    min-width: 150px;
+    display: inline-block;
+    margin-bottom: 0;
+    margin-right: 0;
+  }
+
+  #score-form button {
+    margin-left: var(--spacing-lg);
+  }
+
+  /* ============================================
+     TOUCH TARGETS - DESKTOP STANDARD
+     ============================================ */
+  
+  /* Full accessibility standard for desktop */
+  button,
+  a,
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Proper spacing for desktop interactions */
+  .nav button {
+    margin-bottom: 0;
+  }
+
+  /* ============================================
+     HORIZONTAL LAYOUT
+     ============================================ */
+  
+  /* Full width optimization for desktop */
+  * {
+    max-width: none;
+  }
+
+  body {
+    overflow-x: auto;
+  }
+
+  /* ============================================
+     VISIBILITY & DISPLAY - DESKTOP
+     ============================================ */
+  
+  .hidden {
+    display: none !important;
+  }
+
+  .show {
+    display: block !important;
+  }
+
+  /* Show desktop-specific elements */
+  .desktop-only {
+    display: block !important;
+  }
+
+  .tablet-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: none !important;
+  }
+
+  /* ============================================
+     HOVER & INTERACTIVE STATES
+     ============================================ */
+  
+  a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color var(--transition-fast);
+  }
+
+  a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+
+  /* ============================================
+     COLOR & CONTRAST
+     ============================================ */
+  
+  .text-muted {
+    color: #666;
+    font-size: 14px;
+  }
+
+  .text-error {
+    color: #d32f2f;
+    font-size: 15px;
+  }
+
+  .text-success {
+    color: #388e3c;
+    font-size: 15px;
+  }
+
+  .text-warning {
+    color: #f57c00;
+    font-size: 15px;
+  }
+
+  .text-info {
+    color: #1976d2;
+    font-size: 15px;
+  }
+
+  /* ============================================
+     BORDER & SHADOW ENHANCEMENT
+     ============================================ */
+  
+  .card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .modal-content {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ============================================
+     RESPONSIVE LISTS & ITEMS
+     ============================================ */
+  
+  .item-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-lg);
+  }
+
+  .item-list > li {
+    flex: 1 1 calc(33.33% - var(--gap-lg));
+  }
+
+  /* ============================================
+     CONTENT COLUMNS
+     ============================================ */
+  
+  .content-cols-2 {
+    columns: 2;
+    column-gap: var(--gap-xl);
+  }
+
+  .content-cols-3 {
+    columns: 3;
+    column-gap: var(--gap-xl);
+  }
+
+  /* ============================================
+     TABLE OPTIMIZATION FOR DESKTOP
+     ============================================ */
+  
+  /* Show all columns on desktop */
+  table th,
+  table td {
+    font-size: 14px;
+    padding: var(--spacing-md) var(--spacing-lg) !important;
+  }
+
+  /* Alternating row colors for readability */
+  tbody tr:nth-child(odd) {
+    background-color: var(--color-bg-primary);
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: var(--color-white);
+  }
+
+  /* ============================================
+     IMAGE & MEDIA OPTIMIZATION
+     ============================================ */
+  
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+
+  img:hover {
+    opacity: 0.95;
+  }
+
+  video {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+
+  /* ============================================
+     FORM LAYOUT OPTIMIZATION
+     ============================================ */
+  
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-lg);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .form-row > .form-group {
+    flex: 1 1 calc(50% - var(--gap-lg));
+  }
+
+  .form-row > .form-group.full {
+    flex: 1 1 100%;
+  }
+
+  .form-row > .form-group.third {
+    flex: 1 1 calc(33.33% - var(--gap-lg));
+  }
+
+  .form-row > .form-group.quarter {
+    flex: 1 1 calc(25% - var(--gap-lg));
+  }
+
+  /* ============================================
+     LIST OPTIMIZATION FOR DESKTOP
+     ============================================ */
+  
+  .info-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--gap-lg);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .info-list > li {
+    padding: var(--spacing-lg);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--color-primary);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .info-list > li:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  /* ============================================
+     SIDEBAR & MULTI-COLUMN LAYOUTS
+     ============================================ */
+  
+  .layout-with-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: var(--gap-xl);
+  }
+
+  .main-content {
+    grid-column: 1;
+  }
+
+  .sidebar {
+    grid-column: 2;
+    position: sticky;
+    top: var(--spacing-xl);
+  }
+
+  /* ============================================
+     DESKTOP-SPECIFIC EFFECTS
+     ============================================ */
+  
+  /* Smooth transitions for interactive elements */
+  button,
+  a,
+  .card,
+  .ranking-item {
+    transition: all var(--transition-normal) cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* ============================================
+     MAX-WIDTH OPTIMIZATION
+     ============================================ */
+  
+  /* Content max-width for readability on ultra-wide screens */
+  .container {
+    max-width: 1200px;
+  }
+
+  .content-max-width {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .wide-max-width {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+} /* End @media (min-width: 768px) */

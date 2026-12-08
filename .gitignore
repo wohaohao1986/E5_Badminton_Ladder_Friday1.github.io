@@ -1,12 +1,12 @@
 ### Node / npm
 node_modules/
 npm-debug.log*
-package-lock.json
 .npmrc
 
 ### Optional build/output
 dist/
 build/
+coverage/
 
 ### Environment
 .env
@@ -21,5 +21,12 @@ test_output.txt
 
 ### Do not upload source data and local logs
 src/data/badminton_ladder_friday.json
+src/data/badminton_ladder_monday.json
 src/data/application.log
 src/data/e5_opens.json
+server.log
+session.db
+
+### Local planning / report artifacts
+# Put non-commit reports/plans in this folder and keep it ignored.
+/docs/reports/

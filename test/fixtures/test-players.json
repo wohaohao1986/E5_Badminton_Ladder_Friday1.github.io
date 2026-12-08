@@ -1,0 +1,72 @@
+[
+  {
+    "id": "player-test-001",
+    "name": "Test Player A",
+    "category": "huitailang",
+    "ranking": 1,
+    "active": true,
+    "isDropin": false,
+    "returnCurrentRound": false,
+    "roundPlayed": 10,
+    "avgRankInCat": 1.5,
+    "numberOfMatchesTwentyOne": 10,
+    "winsTwentyOne": 8,
+    "totalNetScoreTwentyOne": 45
+  },
+  {
+    "id": "player-test-002",
+    "name": "Test Player B",
+    "category": "huitailang",
+    "ranking": 2,
+    "active": true,
+    "isDropin": false,
+    "returnCurrentRound": false,
+    "roundPlayed": 10,
+    "avgRankInCat": 2.1,
+    "numberOfMatchesTwentyOne": 10,
+    "winsTwentyOne": 7,
+    "totalNetScoreTwentyOne": 32
+  },
+  {
+    "id": "player-test-003",
+    "name": "Test Player C",
+    "category": "xiyangyang",
+    "ranking": 1,
+    "active": true,
+    "isDropin": false,
+    "returnCurrentRound": false,
+    "roundPlayed": 10,
+    "avgRankInCat": 1.8,
+    "numberOfMatchesTwentyOne": 10,
+    "winsTwentyOne": 6,
+    "totalNetScoreTwentyOne": 28
+  },
+  {
+    "id": "player-test-004",
+    "name": "Test Player D",
+    "category": "xiyangyang",
+    "ranking": 2,
+    "active": true,
+    "isDropin": false,
+    "returnCurrentRound": false,
+    "roundPlayed": 10,
+    "avgRankInCat": 2.5,
+    "numberOfMatchesTwentyOne": 10,
+    "winsTwentyOne": 5,
+    "totalNetScoreTwentyOne": 15
+  },
+  {
+    "id": "player-test-005",
+    "name": "Test Player E",
+    "category": "huitailang",
+    "ranking": 3,
+    "active": false,
+    "isDropin": true,
+    "returnCurrentRound": false,
+    "roundPlayed": 2,
+    "avgRankInCat": 5.0,
+    "numberOfMatchesTwentyOne": 2,
+    "winsTwentyOne": 0,
+    "totalNetScoreTwentyOne": -15
+  }
+]

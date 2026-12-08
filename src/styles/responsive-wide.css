@@ -1,0 +1,548 @@
+/**
+ * Responsive CSS for Ultra-Wide Displays (1920px+)
+ * 
+ * This file provides optimizations for ultra-wide viewports (1920px and above).
+ * It enhances the desktop experience with better spacing, larger layouts, and
+ * optimized column counts for maximum productivity on wide screens.
+ * 
+ * Media Query: @media (min-width: 1920px)
+ * Purpose: Optimize for 1920px, 2560px, and beyond
+ * 
+ * Features:
+ * - Wider max-width containers (1400px for content)
+ * - Larger spacing and padding for better breathing room
+ * - Multi-column layouts optimized for wider screens
+ * - Enhanced font sizes for readability
+ * - Improved touch targets at wider spacing
+ * - Better use of horizontal space
+ */
+
+@media (min-width: 1920px) {
+  /* ========== ROOT & GLOBAL ========== */
+  :root {
+    --container-max-width: 1400px;
+    --container-padding: 32px;
+    --spacing-xs: 6px;
+    --spacing-sm: 10px;
+    --spacing-md: 20px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+  }
+
+  /* ========== TYPOGRAPHY ========== */
+  h1 {
+    font-size: 32px;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  h4 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 900px;
+  }
+
+  /* ========== CONTAINERS ========== */
+  .container,
+  main,
+  [role="main"],
+  section {
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  /* ========== NAVIGATION ========== */
+  nav {
+    padding: 16px 32px;
+  }
+
+  nav button {
+    padding: 12px 24px;
+    font-size: 16px;
+    min-width: 120px;
+  }
+
+  /* ========== BUTTONS ========== */
+  button,
+  [role="button"],
+  .btn {
+    padding: 14px 28px;
+    font-size: 16px;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 8px;
+  }
+
+  button:hover,
+  [role="button"]:hover,
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  button:active,
+  [role="button"]:active,
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  /* ========== FORMS ========== */
+  input,
+  textarea,
+  select {
+    padding: 14px 16px;
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  textarea {
+    min-height: 150px;
+  }
+
+  /* Form layouts: 3-4 columns on ultra-wide */
+  form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  form .form-group {
+    display: contents;
+  }
+
+  form .form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 16px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  form .form-actions button {
+    min-width: 160px;
+  }
+
+  /* ========== TABLES ========== */
+  table {
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  table th,
+  table td {
+    padding: 14px 16px;
+  }
+
+  table th {
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* Allow tables to be wider on ultra-wide screens */
+  .table-wrapper,
+  [class*="table"],
+  div[class*="scroll"] {
+    max-width: 100%;
+  }
+
+  /* ========== CARDS & GRID ========== */
+  /* Card grids: 4-5 columns on ultra-wide */
+  .card-grid,
+  .cards,
+  [class*="grid"],
+  [class*="list"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    padding: 32px 0;
+  }
+
+  .card,
+  [class*="item"],
+  [class*="card"] {
+    padding: 20px;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card:hover,
+  [class*="item"]:hover,
+  [class*="card"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ========== MODALS & OVERLAYS ========== */
+  .modal-content,
+  [role="dialog"] {
+    max-width: 800px;
+    padding: 32px;
+    border-radius: 12px;
+  }
+
+  .modal-overlay {
+    padding: 20px;
+  }
+
+  /* ========== SIDEBARS & PANELS ========== */
+  aside,
+  .sidebar,
+  [role="complementary"] {
+    width: 320px;
+    padding: 24px;
+  }
+
+  /* Main content with sidebar */
+  .main-with-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    max-width: 1600px;
+  }
+
+  /* ========== SPACING & LAYOUT ========== */
+  section {
+    padding: 48px 32px;
+    margin-bottom: 24px;
+  }
+
+  section + section {
+    border-top: 1px solid var(--border-color);
+  }
+
+  /* Spacing adjustments */
+  .spacing-xs {
+    margin-bottom: 6px;
+  }
+
+  .spacing-sm {
+    margin-bottom: 10px;
+  }
+
+  .spacing-md {
+    margin-bottom: 20px;
+  }
+
+  .spacing-lg {
+    margin-bottom: 24px;
+  }
+
+  .spacing-xl {
+    margin-bottom: 32px;
+  }
+
+  /* ========== LISTS ========== */
+  ul,
+  ol {
+    padding-left: 24px;
+    margin-bottom: 16px;
+  }
+
+  li {
+    margin-bottom: 8px;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* ========== TEXT CONTENT ========== */
+  /* Ensure text lines don't get too wide */
+  article,
+  .content,
+  [class*="article"],
+  [class*="content"] {
+    max-width: 950px;
+  }
+
+  /* Better readability for long text */
+  .text-content {
+    max-width: 900px;
+  }
+
+  /* ========== HEADERS ========== */
+  header {
+    padding: 20px 32px;
+  }
+
+  .page-header,
+  .section-header {
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+
+  /* ========== FOOTERS ========== */
+  footer {
+    padding: 32px;
+  }
+
+  /* ========== FLEX LAYOUTS ========== */
+  .flex-container {
+    gap: 24px;
+  }
+
+  .flex-item {
+    flex: 1 1 320px;
+  }
+
+  /* ========== GRID LAYOUTS ========== */
+  /* 2-column layouts become 3+ columns */
+  .two-column {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  /* 3-column layouts can go to 4+ columns */
+  .three-column {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  /* ========== BADGES & TAGS ========== */
+  .badge,
+  .tag,
+  [class*="badge"],
+  [class*="tag"] {
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 20px;
+  }
+
+  /* ========== PROGRESS BARS ========== */
+  .progress-bar,
+  progress {
+    height: 8px;
+    border-radius: 4px;
+  }
+
+  /* ========== ANIMATIONS ========== */
+  /* Smooth, enhanced animations for wide screens */
+  * {
+    --transition-speed: 0.4s;
+  }
+
+  button,
+  a,
+  [role="button"],
+  .interactive {
+    transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ========== SPECIAL: ADMIN PANELS ========== */
+  .admin-panel {
+    padding: 32px;
+  }
+
+  .admin-panel .section {
+    padding: 24px;
+    background: var(--card-background, #f9f9f9);
+    border-radius: 8px;
+    margin-bottom: 24px;
+  }
+
+  /* Player management on ultra-wide */
+  .player-list,
+  .player-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 20px;
+  }
+
+  .player-item,
+  .player-card {
+    padding: 20px;
+    background: var(--card-background, #f9f9f9);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color, #4CAF50);
+  }
+
+  /* ========== SPECIAL: MATCH DISPLAYS ========== */
+  .match-cards,
+  .matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 20px;
+    padding: 24px 0;
+  }
+
+  .match-card,
+  .match-item {
+    padding: 20px;
+    background: var(--card-background, #f9f9f9);
+    border-radius: 8px;
+    border-top: 3px solid var(--primary-color, #4CAF50);
+  }
+
+  .match-score {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px 0;
+  }
+
+  /* ========== SPECIAL: RANKINGS ========== */
+  .ranking-table {
+    font-size: 16px;
+  }
+
+  .ranking-table th {
+    padding: 16px;
+    background: var(--header-background, #f0f0f0);
+    text-align: left;
+  }
+
+  .ranking-table td {
+    padding: 14px 16px;
+  }
+
+  .ranking-table tr:nth-child(even) {
+    background: var(--alternate-row, #fafafa);
+  }
+
+  .ranking-table tr:hover {
+    background: var(--hover-background, #f0f0f0);
+  }
+
+  /* ========== SPECIAL: OPENS (公开赛) ========== */
+  .opens-container {
+    padding: 32px;
+  }
+
+  .opens-grid,
+  .tournament-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+  }
+
+  .opens-card,
+  .tournament-card {
+    padding: 24px;
+    background: var(--card-background, #f9f9f9);
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #e0e0e0);
+  }
+
+  .opens-card:hover,
+  .tournament-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ========== RESPONSIVE TEXT ========== */
+  /* Ensure text isn't too cramped on wide screens */
+  .text-container {
+    max-width: 1000px;
+  }
+
+  /* Better line length for readability */
+  .article-text,
+  .description,
+  .content-text {
+    max-width: 950px;
+    line-height: 1.7;
+  }
+
+  /* ========== UTILITY: SPACING ========== */
+  .pt-32 { padding-top: 32px; }
+  .pb-32 { padding-bottom: 32px; }
+  .pl-32 { padding-left: 32px; }
+  .pr-32 { padding-right: 32px; }
+
+  .mt-32 { margin-top: 32px; }
+  .mb-32 { margin-bottom: 32px; }
+  .ml-32 { margin-left: 32px; }
+  .mr-32 { margin-right: 32px; }
+
+  /* ========== UTILITY: DISPLAY ========== */
+  .show-wide { display: block; }
+  .hide-wide { display: none; }
+
+  /* ========== SCROLL CONTAINERS ========== */
+  /* Allow slightly wider scroll containers */
+  [class*="scroll"] {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* ========== PRINT STYLES ========== */
+  @media print {
+    body {
+      font-size: 12pt;
+    }
+
+    .container,
+    main,
+    section {
+      max-width: 100%;
+      padding: 0;
+    }
+  }
+}
+
+/* ========== 2560px AND BEYOND ========== */
+@media (min-width: 2560px) {
+  :root {
+    --container-max-width: 1600px;
+    --container-padding: 48px;
+  }
+
+  .container,
+  main,
+  [role="main"],
+  section {
+    max-width: 1600px;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  p {
+    font-size: 18px;
+    max-width: 1000px;
+  }
+
+  /* 5-6 column grids on 2560px+ */
+  .card-grid,
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  }
+
+  /* Allow tables to span more */
+  table {
+    width: 100%;
+  }
+
+  /* Button sizing */
+  button,
+  [role="button"],
+  .btn {
+    padding: 16px 32px;
+    min-width: 56px;
+    min-height: 56px;
+  }
+}

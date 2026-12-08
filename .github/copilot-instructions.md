@@ -33,6 +33,17 @@ src/
       └── application.log               # Logging output
 ```
 
+## Required Reference Docs (Read First)
+Before making code or test changes, review the project docs that define architecture, flow, and expected behavior.
+
+- `docs/ARCHITECTURE.md` — system modules, data flow, and ownership boundaries
+- `docs/testing/test-scenarios.md` — key end-to-end user flows and validation scenarios
+- `docs/PLAYWRIGHT_FAILURE_SUMMARY.md` — known E2E instability patterns and stabilization decisions
+- `docs/ERROR_CODES.md` — standardized error meanings and handling expectations
+- `docs/GLOSSARY.md` — domain language and shared terminology used across ladder/opens features
+
+If implementation behavior conflicts with assumptions, treat these docs and the current source code as the source of truth.
+
 ## Key Concepts
 
 ### Categories

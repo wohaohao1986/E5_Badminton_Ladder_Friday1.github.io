@@ -2,13 +2,27 @@
 
 const SERVER_BASE = (function(){
   try {
-    const host = window.location.host;
-    return `${window.location.protocol}//${host}:80`;
-  } catch (e) {}
-  return 'http://localhost:80';
+    // Use the same protocol and host/port as the page
+    return `${window.location.protocol}//${window.location.host}`;
+  } catch (e) {
+    console.error('Failed to determine SERVER_BASE:', e);
+  }
+  return 'http://localhost:3000';
 })();
 
 const LADDER_SESSION = (typeof window !== 'undefined' && window.LADDER_SESSION) ? window.LADDER_SESSION : '';
+
+function buildApiErrorMessage(payload, status) {
+  const code = payload && payload.error ? payload.error : 'REQUEST_FAILED';
+  const detail = payload && payload.message
+    ? payload.message
+    : (payload && typeof payload.error === 'string' && !payload.message ? payload.error : `HTTP ${status}`);
+  return `[${code}] ${detail}`;
+}
+
+function parseJsonSafely(response) {
+  return response.json().catch(() => ({}));
+}
 
 // HTTP POST request
 function addDataToServer(path, payload) {
@@ -18,10 +32,12 @@ function addDataToServer(path, payload) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   }).then(res => {
-    if (!res.ok) throw new Error(`Server responded ${res.status}`);
-    return res.json().catch(() => ({}));
+    return parseJsonSafely(res).then(body => {
+      if (!res.ok) throw new Error(buildApiErrorMessage(body, res.status));
+      return body;
+    });
   }).catch(err => {
-    console.warn('sendToServer error:', err);
+    console.error('Send to server failed:', err);
   });
 }
 
@@ -33,10 +49,12 @@ function updateDataToServer(path, payload) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   }).then(res => {
-    if (!res.ok) throw new Error(`Server responded ${res.status}`);
-    return res.json().catch(() => ({}));
+    return parseJsonSafely(res).then(body => {
+      if (!res.ok) throw new Error(buildApiErrorMessage(body, res.status));
+      return body;
+    });
   }).catch(err => {
-    console.warn('updateDataToServer error:', err);
+    console.error('Update server data failed:', err);
   });
 }
 
@@ -48,10 +66,12 @@ function getFromServer(path) {
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' },
     cache: 'no-store'
   }).then(res => {
-    if (!res.ok) throw new Error(`Server responded ${res.status}`);
-    return res.json();
+    return parseJsonSafely(res).then(body => {
+      if (!res.ok) throw new Error(buildApiErrorMessage(body, res.status));
+      return body;
+    });
   }).catch(err => {
-    console.warn('getFromServer error:', err);
+    console.error('Get server data failed:', err);
   });
 }
 
@@ -64,14 +84,16 @@ function deleteFromServer(path, payload) {
       headers: { 'Content-Type': 'application/json' },
       body: payload ? JSON.stringify(payload) : undefined
     }).then(res =>{
-    if (!res.ok) throw new Error(`Server responded ${res.status}`);
-    return res.json();
+      return parseJsonSafely(res).then(body => {
+        if (!res.ok) throw new Error(buildApiErrorMessage(body, res.status));
+        return body;
+      });
     }).catch(err => {
-      console.warn('Failed to notify server of deletion:', err);
+      console.error('Failed to notify server of deletion:', err);
       return null;
     });
   } catch (e) {
-    console.warn('Error sending delete to server:', e);
+    console.error('Error sending delete to server:', e);
     return Promise.resolve(null);
   }
 }
@@ -160,7 +182,11 @@ function promptForAdminCredentials() {
 
 // Sync data from server
 async function syncDataFromServer() {
-  data = await getFromServer('/api/main');
+  try {
+    data = await getFromServer('/api/main');
+  } catch (error) {
+    console.error('Error synchronizing data:', error);
+  }
 }
 
 function escapeHtml(text) {

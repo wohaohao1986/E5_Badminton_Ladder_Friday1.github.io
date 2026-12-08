@@ -49,15 +49,36 @@ class RankingPage extends BasePage {
   async goto() {
     await super.goto('friday.html');
     await this.clickAdminTab();
-    // Wait for admin panel to load
-    await this.page.waitForTimeout(300);
+    await this.page.evaluate(async () => {
+      const hasStartedMatches = typeof data !== 'undefined'
+        && Array.isArray(data.matches)
+        && data.matches.some(match => match.round === data.currentRound && match.completed);
+      if (!hasStartedMatches) return;
+
+      await fetch('/api/season/new', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminName: 'e5admin', adminPassword: 'e5ladder' }),
+      });
+
+      if (typeof syncDataFromServer === 'function') {
+        await syncDataFromServer();
+      }
+      if (typeof renderAdmin === 'function') {
+        renderAdmin();
+      }
+    });
+    await this.waitForElement('#page-admin');
+    await this.waitForElement(this.playerTable);
   }
 
   /**
    * Click the Admin tab
    */
   async clickAdminTab() {
-    await this.waitAndClick(this.adminTab);
+    const adminButton = this.page.locator(this.adminTab);
+    await adminButton.click();
+    await this.waitForElement('#page-admin');
   }
 
   /**
@@ -75,29 +96,20 @@ class RankingPage extends BasePage {
    * @param {string} category - Category ('huitailang' or 'xiyangyang')
    */
   async addPlayer(name, category) {
-    // Auto-dismiss any dialogs during this operation
-    this.page.on('dialog', async dialog => {
-      await dialog.accept();
-    });
-    
-    // Clear and fill name
     const nameInput = this.page.locator(this.playerNameInput);
     await nameInput.click();
     await nameInput.fill('');
     await this.fill(this.playerNameInput, name);
-    
-    // Select category
     await this.selectOption(this.categorySelect, category);
-    
-    // Submit form by clicking the button
     await this.click(this.confirmButton);
-    
-    // Wait for the player to appear in the ranking list
-    // The API call and data refresh should populate it
-    await this.page.waitForTimeout(1000);
-    
-    // Remove the dialog listener
-    this.page.removeAllListeners('dialog');
+
+    await this.page.waitForFunction(
+      playerName => typeof data !== 'undefined'
+        && Array.isArray(data.players)
+        && data.players.some(player => player && player.name === playerName),
+      name,
+      { timeout: 10000 }
+    );
   }
 
   /**
@@ -115,8 +127,15 @@ class RankingPage extends BasePage {
    * @returns {Promise<boolean>}
    */
   async playerExists(playerName) {
-    const selector = `text="${playerName}"`;
-    return await this.isVisible(selector);
+    await this.page.waitForFunction(
+      () => typeof data !== 'undefined' && Array.isArray(data.players),
+      null,
+      { timeout: 10000 }
+    );
+    return await this.page.evaluate(name => {
+      const players = Array.isArray(data?.players) ? data.players : [];
+      return players.some(player => player && player.name === name);
+    }, playerName);
   }
 
   /**
@@ -124,7 +143,7 @@ class RankingPage extends BasePage {
    * @returns {Promise<number>}
    */
   async getPlayerCount() {
-    return await this.getElementCount(this.playerRows);
+    return await this.page.evaluate(() => (Array.isArray(data?.players) ? data.players.length : 0));
   }
 
   /**
@@ -132,15 +151,10 @@ class RankingPage extends BasePage {
    * @returns {Promise<string[]>}
    */
   async getPlayerNames() {
-    const count = await this.getPlayerCount();
-    const names = [];
-    
-    for (let i = 1; i <= count; i++) {
-      const nameCell = `${this.playerRows}:nth-child(${i}) td:first-child`;
-      const name = await this.getText(nameCell);
-      if (name) names.push(name.trim());
-    }
-    
+    const names = await this.page.$$eval(
+      '#player-ranking-list .ranking-item > div > span:nth-child(2)',
+      spans => spans.map(s => (s.textContent || '').replace(/[▶▼]/g, '').trim()).filter(Boolean)
+    );
     return names;
   }
 
