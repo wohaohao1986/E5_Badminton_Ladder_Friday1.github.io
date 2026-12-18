@@ -8,7 +8,7 @@ The project is a file-based Node.js + Express application with vanilla JavaScrip
 
 - **Backend:** route handlers in [src/server.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/server.js), [src/routes/](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/routes)
 - **Business logic:** algorithms/utilities in [src/utils/](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/utils)
-- **Frontend:** modular browser scripts in [src/](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src)
+- **Frontend:** modular browser scripts in [src/](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src), with ladder app modules under [src/app-scripts/](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-scripts)
 - **Persistence:** JSON files in [src/data/](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/data)
 
 ## 2) High-Level Architecture
@@ -16,7 +16,7 @@ The project is a file-based Node.js + Express application with vanilla JavaScrip
 ```text
 ┌─────────────────────────────────────────────────────────┐
 │ Frontend (Browser)                                     │
-│ - friday.html / monday.html + app-*.js                │
+│ - friday.html / monday.html + app-scripts/app-*.js    │
 │ - opens.html + opens.js                               │
 │ - api.js (HTTP helpers, sync)                         │
 └──────────────────────────┬──────────────────────────────┘
@@ -112,13 +112,14 @@ At every step, persistence goes through [fileUtils.js](/e:/Repos/E5_Badminton_La
 ```text
 friday.html / monday.html
   ├─ api.js            (HTTP + auth modal + sync)
-  ├─ app-shared.js     (global state: data, CATEGORIES, helpers)
-  ├─ app-matches.js    (match list page)
-  ├─ app-admin.js      (player/group/season admin actions)
-  ├─ app-ranking.js    (ranking tables + sorting)
-  ├─ app-season.js     (history + season views)
-  ├─ app-groups.js     (group rearrangement modal)
-  └─ app.js            (init + tab navigation dispatcher)
+  ├─ app.js            (init + tab navigation dispatcher)
+  └─ app-scripts/
+      ├─ app-shared.js     (global state: data, CATEGORIES, helpers)
+      ├─ app-matches.js    (match list page)
+      ├─ app-admin.js      (player/group/season admin actions)
+      ├─ app-ranking.js    (ranking tables + sorting)
+      ├─ app-season.js     (history + season views)
+      └─ app-groups.js     (group rearrangement modal)
 ```
 
 ```text
@@ -131,7 +132,7 @@ opens.html
 ## 6) State Management
 
 ### Browser state
-- Ladder pages use global `data` from [src/app-shared.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-shared.js).
+- Ladder pages use global `data` from [src/app-scripts/app-shared.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-scripts/app-shared.js).
 - Opens page uses global `dataOpens` in [src/opens.html](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/opens.html) and [src/opens.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/opens.js).
 - After mutation, frontend re-fetches from server and re-renders.
 

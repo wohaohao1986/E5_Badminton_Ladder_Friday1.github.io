@@ -312,7 +312,7 @@ function getLastRoundRankingInCategory(category) {
   }
   
   const activePlayersInCat = getActivePlayers(data, category);
-  return lastRoundRanking.filter(r => activePlayersInCat.map(p => p.name === r.name));
+  return lastRoundRanking.filter(r => activePlayersInCat.some(p => p.name === r.name));
 }
 
 function findClosestPlayerInRanking(ranking, positions, activePlayersInCat) {
@@ -496,11 +496,14 @@ function rerankPlayer(playerIndex, rank, isActive, isCategoryChange = false) {
   let needsReorder = false;
 
   if (rank !== null) {
-    // Temporarily push the player out of original list
-    const tempPlayers = data.players.filter((_, idx) => idx !== playerIndex);
-    player.ranking = rank;
-    tempPlayers.splice(rank - 1, 0, player);
-    data.players = tempPlayers;
+    const activePlayersInCategory = data.players
+      .filter(p => p.active && p.category === player.category && p.id !== player.id)
+      .sort((a, b) => a.ranking - b.ranking);
+    const boundedRank = Math.max(1, Math.min(rank, activePlayersInCategory.length + 1));
+    activePlayersInCategory.splice(boundedRank - 1, 0, player);
+    activePlayersInCategory.forEach((currentPlayer, index) => {
+      currentPlayer.ranking = index + 1;
+    });
   }
 
   if (isActive !== null) {

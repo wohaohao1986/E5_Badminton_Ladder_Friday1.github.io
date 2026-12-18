@@ -23,7 +23,8 @@ It manages player registration, ranking, group generation, match generation, sco
 src/
   server.js              # Express server + API mounting
   app.js                 # Main frontend page navigation/bootstrap
-  app-*.js               # Modular ladder frontend logic
+  app-scripts/
+    app-*.js             # Modular ladder frontend logic
   opens.js               # Opens frontend logic
   routes/                # Express route modules
   utils/                 # Core ladder/opens algorithms + helpers

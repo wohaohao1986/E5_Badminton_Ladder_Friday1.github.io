@@ -220,6 +220,35 @@ describe('generateGroups', () => {
   });
 });
 
+// ─── rerankPlayer (manual ranking change) ─────────────────────────────────────
+describe('rerankPlayer – manual ranking change', () => {
+  test('moving a xiyangyang player to last places the player at the true last rank', () => {
+    const store = makeDefaultData({
+      players: [
+        { id: 'ht-1', name: 'HT1', active: true, category: 'huitailang', ranking: 1, avgRankInCat: 1 },
+        { id: 'ht-2', name: 'HT2', active: true, category: 'huitailang', ranking: 2, avgRankInCat: 2 },
+        { id: 'xy-1', name: 'XY1', active: true, category: 'xiyangyang', ranking: 1, avgRankInCat: 1 },
+        { id: 'xy-2', name: 'XY2', active: true, category: 'xiyangyang', ranking: 2, avgRankInCat: 2 },
+        { id: 'xy-3', name: 'XY3', active: true, category: 'xiyangyang', ranking: 3, avgRankInCat: 3 },
+        { id: 'xy-4', name: 'XY4', active: true, category: 'xiyangyang', ranking: 4, avgRankInCat: 4 },
+      ],
+    });
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    const movingPlayerIndex = store.players.findIndex(p => p.id === 'xy-2');
+    rerankPlayer(movingPlayerIndex, 4, null);
+
+    const saved = safeWriteJson.mock.calls[safeWriteJson.mock.calls.length - 1][1];
+    const xiyangyangPlayers = saved.players
+      .filter(p => p.active && p.category === 'xiyangyang')
+      .sort((a, b) => a.ranking - b.ranking);
+
+    expect(xiyangyangPlayers[xiyangyangPlayers.length - 1].id).toBe('xy-2');
+    expect(xiyangyangPlayers[xiyangyangPlayers.length - 1].ranking).toBe(4);
+  });
+});
+
 // ─── rerankPlayer (enable with no avgRankInCat) ───────────────────────────────
 describe('rerankPlayer – enable player without average rank', () => {
   function makeStoreWithInactivePlayer() {
@@ -467,6 +496,34 @@ describe('rerankPlayer – different-round re-enable', () => {
     const saved = safeWriteJson.mock.calls[safeWriteJson.mock.calls.length - 1][1];
     const bob = saved.players.find(p => p.id === 'p2');
     expect(bob.disabledOnRound).toBeUndefined();
+  });
+
+  test('ignores inactive history entries when deriving last-round category ranking', () => {
+    const store = {
+      players: [
+        { id: 'p1', name: 'Alice', active: true,  category: 'huitailang', ranking: 1, avgRankInCat: 1 },
+        { id: 'p2', name: 'Bob',   active: false, category: 'huitailang', ranking: '-', avgRankInCat: 3.0 },
+        { id: 'p3', name: 'Carol', active: true,  category: 'huitailang', ranking: 2, avgRankInCat: 2 },
+        { id: 'p4', name: 'Dora',  active: false, category: 'huitailang', ranking: '-', avgRankInCat: 2.2 },
+      ],
+      groups: [], matches: [], currentRound: 5,
+      roundHistory: [{ round: 4, rankings: [
+        { name: 'Alice', category: 'huitailang', change: 'none' },
+        { name: 'Dora',  category: 'huitailang', change: 'none' },
+        { name: 'Carol', category: 'huitailang', change: 'none' },
+        { name: 'Bob',   category: 'huitailang', change: 'none' },
+      ]}],
+      matchHistory: [],
+    };
+    safeReadJson.mockReturnValue(store);
+    safeWriteJson.mockImplementation((_, data) => { Object.assign(store, data); });
+
+    const playerIndex = store.players.findIndex(p => p.id === 'p2');
+    rerankPlayer(playerIndex, null, true);
+
+    const saved = safeWriteJson.mock.calls[safeWriteJson.mock.calls.length - 1][1];
+    const bob = saved.players.find(p => p.id === 'p2');
+    expect(bob.ranking).toBe(3);
   });
 });
 

@@ -15,6 +15,8 @@
 src/
   ├── server.js              # Express server with REST API endpoints
   ├── app.js                 # Frontend logic and UI rendering
+  ├── app-scripts/
+  │   └── app-*.js           # Modular ladder frontend logic
   ├── api.js                 # Shared HTTP helpers + syncDataFromServer()
   ├── opens.js               # Opens page UI logic (renderOpens and all sub-functions)
   ├── routes/

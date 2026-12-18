@@ -16,7 +16,7 @@ Example field: `handedness` (`left` / `right`)
 ### Steps
 1. Extend player creation payload handling in [src/routes/playerRoutes.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/routes/playerRoutes.js).
 2. Ensure default value exists for old records (fallback during render/load).
-3. Add field in admin input UI (if editable) in [src/friday.html](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/friday.html) and update submission in [src/app-admin.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-admin.js).
+3. Add field in admin input UI (if editable) in [src/friday.html](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/friday.html) and update submission in [src/app-scripts/app-admin.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-scripts/app-admin.js).
 4. Persist via existing JSON write path (`safeWriteJson` in [src/utils/fileUtils.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/utils/fileUtils.js)).
 5. Add route validation to reject invalid values.
 
@@ -33,7 +33,7 @@ newP.handedness = handedness;
 
 ### Files to modify
 - [src/routes/playerRoutes.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/routes/playerRoutes.js)
-- [src/app-admin.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-admin.js)
+- [src/app-scripts/app-admin.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-scripts/app-admin.js)
 - [src/friday.html](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/friday.html) and optionally [src/monday.html](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/monday.html)
 
 ### Tests to add
@@ -56,7 +56,7 @@ Example match type: `challenge`
 ### Steps
 1. Define match shape and type rules in [src/utils/dataUtils.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/utils/dataUtils.js) (or [src/utils/pairingUtils.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/utils/pairingUtils.js) for Opens).
 2. Add generation entry point from route layer in [src/server.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/server.js) or [src/routes/opensRoutes.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/routes/opensRoutes.js).
-3. Render type-specific display in match UI modules ([src/app-matches.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-matches.js) or [src/opens.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/opens.js)).
+3. Render type-specific display in match UI modules ([src/app-scripts/app-matches.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-scripts/app-matches.js) or [src/opens.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/opens.js)).
 4. Ensure scoring path supports this type in [src/routes/matchRoutes.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/routes/matchRoutes.js) or Opens score route.
 
 ### Code example
@@ -79,7 +79,7 @@ function createChallengeMatch(id, round, playerA, playerB) {
 ### Files to modify
 - [src/utils/dataUtils.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/utils/dataUtils.js) and/or [src/utils/pairingUtils.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/utils/pairingUtils.js)
 - [src/server.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/server.js) or [src/routes/opensRoutes.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/routes/opensRoutes.js)
-- [src/app-matches.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-matches.js) or [src/opens.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/opens.js)
+- [src/app-scripts/app-matches.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-scripts/app-matches.js) or [src/opens.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/opens.js)
 
 ### Tests to add
 - Unit tests for generation logic in [test/dataUtils.test.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/test/dataUtils.test.js) or [test/pairingUtils.test.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/test/pairingUtils.test.js)
@@ -100,7 +100,7 @@ Example report: Head-to-head summary
 1. Define report output shape (input filters + result rows).
 2. Add computation helper in [src/utils/dataUtils.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/utils/dataUtils.js) based on `matchHistory`.
 3. Add API endpoint in [src/server.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/server.js) (or route module).
-4. Add UI tab/button and render function in [src/app-season.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-season.js) or another module.
+4. Add UI tab/button and render function in [src/app-scripts/app-season.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-scripts/app-season.js) or another module.
 
 ### Code example
 ```javascript
@@ -118,7 +118,7 @@ function buildHeadToHead(playerIdA, playerIdB, matches) {
 ### Files to modify
 - [src/utils/dataUtils.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/utils/dataUtils.js)
 - [src/server.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/server.js)
-- relevant frontend module (usually [src/app-season.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-season.js))
+- relevant frontend module (usually [src/app-scripts/app-season.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-scripts/app-season.js))
 
 ### Tests to add
 - Unit tests for report calculator with edge cases:
@@ -158,7 +158,7 @@ reason = typeof player.avgRankInCat === 'number'
 
 ### Files to modify
 - [src/utils/dataUtils.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/utils/dataUtils.js)
-- related UI explanation in [src/app-admin.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-admin.js) if reason payload changes
+- related UI explanation in [src/app-scripts/app-admin.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/src/app-scripts/app-admin.js) if reason payload changes
 
 ### Tests to add
 - Regression tests in [test/dataUtils.test.js](/e:/Repos/E5_Badminton_Ladder_Friday1.github.io/test/dataUtils.test.js):
